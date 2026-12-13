@@ -1,0 +1,233 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LGS • Matematik Koçu</title>
+<style>body{background:#eef4f6;color:#16304a;font:17px/1.55 system-ui;margin:5vh auto;padding:0 16px;max-width:740px}main{background:white;border-top:6px solid #007970;border-radius:16px;padding:5%;box-shadow:0 8px 44px #15345110}small{color:#00746d;font-weight:700;letter-spacing:1px}h1{font-size:30px;margin:8px 0}button,input,select{box-sizing:border-box;font:inherit;border-radius:8px;border:1px solid #91a7b2;padding:9px;margin:6px 4px 6px 0;max-width:100%}button{background:#075e62;color:white;padding:10px 20px;cursor:pointer}aside{padding:16px;background:#ebf7f4;border-left:4px solid teal;margin:16px 0}footer{font-size:14px;color:#4d6374;margin:16px}pre{font-size:15px;overflow:auto}</style>
+<main><small>LGS MATEMATİK &nbsp; / &nbsp; ÇEVRİMDIŞI DENEME</small><h1>Matematik Koçu</h1><section aria-live="polite" id="panel"></section></main><footer>Bu örnekte ipuçları yerel kurallarla seçilir. Veriler yalnız bu sekmede tutulur ve sayfa yenilendiğinde silinir.</footer>
+<script>
+const qs=[
+  {
+    "id": "K2",
+    "label": "Eksik kitap sayısı",
+    "key": [
+      14
+    ],
+    "hints": [
+      "Önce üç günün toplamını bul.",
+      "Üç günlük toplamı buldun mu? 50 ile bu toplamın farkını al.",
+      "Bulduğun sayıyı üç günün toplamına ekle. 50 oluyor mu?"
+    ],
+    "solution": "9 + 15 + 12 = 36. Hedefe ulaşmak için 50 − 36 = 14 kitap gerekir.",
+    "html": "<p><strong>Kolay · Kütüphane hedefi</strong></p><pre>Pzt  ███       9\nSal  █████    15\nÇar  ████     12\nHer █ = 3 kitap</pre><p>Grafik üç gündeki ödünç kitap sayılarını gösteriyor. Dört günlük hedef 50 kitap. Perşembe günü en az kaç kitap ödünç verilirse hedefe ulaşılır? İşlemlerini kâğıtta kontrol et.</p>",
+    "level": "Kolay"
+  },
+  {
+    "id": "O2",
+    "label": "Eşitlik km, ucuz servis (A/B), fark TL",
+    "key": [
+      8,
+      "A",
+      9
+    ],
+    "hints": [
+      "İki servis için sabit ücret ve kilometre ücretini ayrı yaz.",
+      "48 + 6x ile 24 + 9x ifadelerini eşitle. Ardından x yerine 11 yaz.",
+      "Eşitlikte iki ücreti, 11 km için de farkın yönünü kontrol et."
+    ],
+    "solution": "48 + 6x = 24 + 9x olduğunda x = 8. 11 km’de A 114 TL, B 123 TL. A 9 TL ucuz.",
+    "html": "<p><strong>Orta · Servis ücretleri</strong></p><p>A servisi açılışta 48 TL, kilometre başına 6 TL alıyor. B servisi açılışta 24 TL, kilometre başına 9 TL alıyor. Ücretler kaç kilometrede eşitlenir? 11 km için hangi servis kaç TL daha ucuzdur? Denklemini kur ve değerleri yerine yazarak kontrol et.</p>",
+    "level": "Orta"
+  },
+  {
+    "id": "Z2",
+    "label": "İlk dakika, A ve B miktarı, önceki dakikada B eksi A",
+    "key": [
+      12,
+      96,
+      120,
+      12
+    ],
+    "hints": [
+      "A azalırken B artıyor. Her depo için zamana bağlı bir ifade yaz.",
+      "(60 + 5t) − (180 − 7t) ≥ 24 koşulunu çöz.",
+      "Bulduğun dakika ve bir önceki dakika için B − A farklarını karşılaştır."
+    ],
+    "solution": "12t − 120 ≥ 24, yani t ≥ 12. 12. dakikada A 96, B 120 litre. 11. dakikada 115 − 103 = 12 litre.",
+    "html": "<p><strong>Zor · Su depoları</strong></p><p>A deposunda 180 L su var ve dakikada 7 L boşalıyor. B deposunda 60 L su var ve dakikada 5 L doluyor. İki süreç aynı anda başlıyor. B’deki suyun A’dakinden en az 24 L fazla olduğu ilk tam dakika kaçtır? O dakikadaki miktarlarla ve bir dakika öncesiyle kontrol et.</p>",
+    "level": "Zor"
+  },
+  {
+    "id": "K3",
+    "level": "Kolay",
+    "html": "<p><strong>Kolay · Fidan kampanyası</strong></p><p>Bir okul 120 fidan dikmeyi hedefliyor. Üç sınıf sırasıyla 28, 34 ve 19 fidan dikti. Hedef için daha kaç fidan gerekiyor?</p>",
+    "label": "Eksik fidan sayısı",
+    "key": [
+      39
+    ],
+    "hints": [
+      "Üç sınıfın diktiği fidanları topla.",
+      "120 ile dikilen fidan sayısının farkını bul.",
+      "Sonucu dikilenlere ekleyince 120 oluyor mu?"
+    ],
+    "solution": "28 + 34 + 19 = 81. Hedefe ulaşmak için 120 − 81 = 39 fidan gerekir."
+  },
+  {
+    "id": "K4",
+    "level": "Kolay",
+    "html": "<p><strong>Kolay · Okuma saati</strong></p><p>Bir öğrenci 180 sayfalık kitabın pazartesi dörtte birini, salı 38 sayfasını okudu. Geriye kaç sayfa kaldı?</p>",
+    "label": "Kalan sayfa sayısı",
+    "key": [
+      97
+    ],
+    "hints": [
+      "Kitabın dörtte birini bul.",
+      "İki günün toplamını 180’den çıkar.",
+      "Kalanı iki günde okunan sayfalara ekle."
+    ],
+    "solution": "180 ÷ 4 = 45. İki günde 45 + 38 = 83 sayfa okundu. Kalan 180 − 83 = 97 sayfadır."
+  },
+  {
+    "id": "O3",
+    "level": "Orta",
+    "html": "<p><strong>Orta · Baskı maliyeti</strong></p><p>A firması 90 TL hazırlık ücreti ve her afiş için 4 TL, B firması yalnızca afiş başına 7 TL alıyor. Kaç afişte ücretler eşit olur? 24 afiş için hangi firma kaç TL daha ucuzdur?</p>",
+    "label": "Eşitlikte afiş sayısı, ucuz firma (A/B), fark TL",
+    "key": [
+      30,
+      "B",
+      18
+    ],
+    "hints": [
+      "Her firmanın toplamını afiş sayısına bağlı yaz.",
+      "90 + 4x = 7x denklemini çöz. Sonra her tarifede 24 afişi hesapla.",
+      "Eşitlikte toplamları ve 24 afişte farkın yönünü doğrula."
+    ],
+    "solution": "90 + 4x = 7x için x = 30. 24 afişte A 186 TL, B 168 TL tutar. B 18 TL ucuzdur."
+  },
+  {
+    "id": "O4",
+    "level": "Orta",
+    "html": "<p><strong>Orta · Bisiklet kiralama</strong></p><p>A istasyonu 40 TL sabit ücret ve saat başına 15 TL alıyor. B istasyonu 10 TL sabit ücret ve saat başına 21 TL alıyor. Kaç saatte maliyet eşitlenir? 8 saat için hangi istasyon kaç TL daha ucuzdur?</p>",
+    "label": "Eşitlik saati, ucuz istasyon (A/B), fark TL",
+    "key": [
+      5,
+      "A",
+      18
+    ],
+    "hints": [
+      "İki maliyeti aynı saat değişkeniyle ifade et.",
+      "40 + 15x ile 10 + 21x ifadelerini eşitle. İki maliyeti 8 saat için hesapla.",
+      "Eşitlikte maliyetleri ve 8 saatteki farkı kontrol et."
+    ],
+    "solution": "40 + 15x = 10 + 21x için x = 5. 8 saatte A 160 TL, B 178 TL tutar. A 18 TL ucuzdur."
+  },
+  {
+    "id": "Z3",
+    "level": "Zor",
+    "html": "<p><strong>Zor · Bilet bütçesi</strong></p><p>Bir kulübün 460 TL bütçesi var. Ulaşım 75 TL, her bilet 32 TL. En fazla kaç bilet alınır? Kaç TL kalır? Bir bilet daha almak için kaç TL eksik olur?</p>",
+    "label": "Bilet sayısı, kalan TL, eksik TL",
+    "key": [
+      12,
+      1,
+      31
+    ],
+    "hints": [
+      "Ulaşım ücretini yalnızca bir kez ekle.",
+      "75 + 32x ≤ 460 koşulunu sağlayan en büyük tam sayıyı bul.",
+      "Bir bilet daha eklersen bütçeyi ne kadar aşıyorsun?"
+    ],
+    "solution": "75 + 32 × 12 = 459. 12 bilet alınır ve 1 TL kalır. 13 bilet için gereken 491 TL bütçeyi 31 TL aşar."
+  },
+  {
+    "id": "Z4",
+    "level": "Zor",
+    "html": "<p><strong>Zor · İki takımın puanı</strong></p><p>A takımının 92, B takımının 20 puanı var. Her turda A 3, B 10 puan kazanıyor. B ilk kez hangi turun sonunda A’dan en az 12 puan önde olur? O turdaki puanları ve önceki turda B’nin kaç puan önde olduğunu bul.</p>",
+    "label": "Tur, A puanı, B puanı, önceki turda B eksi A",
+    "key": [
+      12,
+      128,
+      140,
+      5
+    ],
+    "hints": [
+      "Her takımın toplam puanını tur sayısına bağlı yaz.",
+      "20 + 10t − (92 + 3t) ≥ 12 koşulunu çöz.",
+      "Bulduğun turla bir önceki turun farklarını karşılaştır."
+    ],
+    "solution": "7t − 72 ≥ 12 için t ≥ 12. 12. turda A 128, B 140 puandadır. 11. turda fark 130 − 125 = 5 puandır."
+  }
+];
+function select(g,p,now) {
+  const id=String(g.Kod || '');
+  if (!/^D0[1-5]$/.test(id)) throw Error('Geçersiz demo kodu');
+  // Sadece boş sorgu yeni profil açabilir. Hata varsa eski alanlara güvenme.
+  const empty=Object.keys(p).length===0;
+  const time=Date.parse(p.tarih);
+  const valid=!('error' in p) && p.anahtar===id && /^[123]$/.test(String(p.duzey))
+    && typeof p.tarih==='string' && Number.isFinite(time) && time<=now
+    && new Date(time).toISOString()===p.tarih;
+  const levels=['Kolay','Orta','Zor'];
+  const level=g.Düzey==='Otomatik' ? (valid ? Number(p.duzey) : 1) : levels.indexOf(g.Düzey)+1;
+  if (!level) throw Error('Geçersiz düzey');
+  // Aynı düzeyde son geçerli sorudan devam et. Düzey değişince ilk soruyu aç.
+  const pool=qs.filter(item=>item.level===levels[level-1]);
+  const index=valid ? pool.findIndex(item=>item.id===p.soru) : -1;
+  const q=pool[(index+1)%pool.length];
+  let signal='İlk çalışma. Sonucu yazmadan önce yöntemini düşün.';
+  if(valid) signal=now-time>=72*3600000
+    ? 'Son çalışmanın üzerinden en az üç gün geçti. Bugün tek bir soruyla başlayabilirsin.'
+    : 'Son önerilen düzey '+p.duzey+'/3.';
+  else if(!empty) signal='Profil okunamadı. Bu oturumda kayıt değişmeyecek.';
+  return {id,level,q,signal,save:empty||valid};
+}
+
+function score(s,x) {
+  // Ham yanıtı sonraki aşamaya taşımadan biçimi ve her alanı ayrı denetle.
+  const raw=String(x.Sonuç??'').trim().toUpperCase();
+  const parts=raw.split(/\s*[,;]\s*|\s+/);
+  const valid=parts.length===s.q.key.length && parts.every((v,i)=>
+    typeof s.q.key[i]==='string' ? /^[AB]$/.test(v) : /^\d{1,4}$/.test(v));
+  const hits=valid ? parts.filter((v,i)=>String(s.q.key[i])===v.replace(/^0+(?=\d)/,'')).length : 0;
+  const methods=['Toplama','Fark','Denklem','Eşitsizlik','Emin değilim'];
+  const method=methods.includes(x.Yöntem)?x.Yöntem:'Emin değilim';
+  const subtotal=s.q.id==='K2' && valid && Number(parts[0])===36;
+  return {valid,hits,correct:valid&&hits===parts.length,method,subtotal};
+}
+
+function teach(s,a,out) {
+  // Modelin serbest metnini gösterme. Yalnız izinli adımı hazır ipucuna eşle.
+  const mode=out?.message?.content?.adim;
+  const ai=['kur','isle','kontrol'].includes(mode);
+  const method=['Fark','Denklem','Eşitsizlik'][s.level-1];
+  let hint;
+  if(!a.valid) hint='Biçimi kontrol et. İstenen alanları sırayla, aralarına virgül koyarak yaz.';
+  else if(a.correct) hint='Sonuç doğru. Şimdi doğrula. '+s.q.hints[2];
+  else if(a.subtotal) hint='Üç günün toplamını doğru buldun. 50 ile bu toplamın farkını al.';
+  else {
+    const setup=a.method!==method || (ai && mode==='kur' && a.hits===0);
+    hint='Tekrar düşün. '+s.q.hints[setup ? 0 : 1];
+  }
+  return {...s,a,hint,ai};
+}
+
+function finish(s,b) {
+  // İki yanıt da geçerliyse hedefi 1–3 aralığında güncelle.
+  const a=s.a, valid=a.valid&&b.valid;
+  let durum='Biçim kontrolü', duzey=s.level, goal='Biçimi düzelterek yeniden dene.';
+  if(valid && a.correct && b.correct) {
+    durum='İki doğru';
+    duzey=Math.min(3,s.level+1);
+    goal=s.level===3?'Benzer bir eşitsizlik sorusu kur.':'Bir üst düzeyde bir soru çöz.';
+  } else if(valid && b.correct) {
+    durum='Düzeldi'; goal='Aynı düzeyde yeni bir soruyu ipucusuz çöz.';
+  } else if(valid && a.correct) {
+    durum='Yeniden kontrol'; goal='İki yanıtını karşılaştır. İlk çözümünde neyi değiştirdin?';
+  } else if(valid) {
+    durum='Destek gerekli'; duzey=Math.max(1,s.level-1); goal='Önce modeli kur, sonra sayıları yerine yaz. Öğretmeninle kontrol et.';
+  }
+  const summary=durum+' • Eşleşen alanlar '+a.hits+' → '+b.hits+' (toplam '+s.q.key.length+'). '
+    +(valid?s.q.solution:'Puan verilmedi.')+' Hedef '+duzey+'/3. '+goal+(s.ai?'':' Yerel ipucu kullanıldı.');
+  return {anahtar:s.id,duzey,tarih:new Date().toISOString(),durum,soru:s.q.id,save:s.save&&valid,summary};
+}
+</script><script>
+const panel=document.querySelector('#panel'),mem={};let s;
+function start(){panel.innerHTML='<p>Her düzeyde üç soru var. Otomatik seçim son önerini kullanır.</p><label>Düzey <select id="lvl"><option>Otomatik</option><option>Kolay</option><option>Orta</option><option>Zor</option></select></label> <button onclick="begin()">Soruyu aç</button>'}
+function begin(){s=select({Kod:'D01',Düzey:document.querySelector('#lvl').value},mem,Date.now());draw(false)}
+function draw(second){panel.innerHTML='<aside>'+(second?s.hint:s.signal)+'</aside>'+s.q.html+'<form><b>'+(second?'2':'1')+'. deneme</b><p>'+s.q.label+'</p>'+(second?'':'<label>Yöntem <select name="Yöntem"><option>Emin değilim</option><option>Toplama</option><option>Fark</option><option>Denklem</option><option>Eşitsizlik</option></select></label><br>')+'<input name="Sonuç" aria-label="Sonuç" required maxlength="35" autocomplete="off" placeholder="Birim yazma, virgülle ayır"><button>'+(second?'Özeti gör':'İpucu al')+'</button></form>';panel.querySelector('form').onsubmit=e=>{e.preventDefault();const a=score(s,Object.fromEntries(new FormData(e.target)));if(!second){s=teach(s,a,{});draw(true)}else{let r=finish(s,a);if(r.save)Object.assign(mem,r);panel.innerHTML='<h2>Çalışma özeti</h2><aside>'+r.summary+'</aside><button onclick="start()">Yeni çalışma</button>'}}}start()
+</script></html>

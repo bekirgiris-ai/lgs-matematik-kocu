@@ -1,0 +1,582 @@
+{
+  "name": "LGS Matematik Koçu • ÖDEV1201 • v2",
+  "active": false,
+  "nodes": [
+    {
+      "id": "80ce2228-cc02-4447-b511-d9fb27bea7ab",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "name": "Koç",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "LGS Matematik Koçu",
+        "formDescription": "Sadece deneme kodu kullan. Kişisel bilgi yazma.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Kod",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "D01"
+                  },
+                  {
+                    "option": "D02"
+                  },
+                  {
+                    "option": "D03"
+                  },
+                  {
+                    "option": "D04"
+                  },
+                  {
+                    "option": "D05"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Düzey",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Otomatik"
+                  },
+                  {
+                    "option": "Kolay"
+                  },
+                  {
+                    "option": "Orta"
+                  },
+                  {
+                    "option": "Zor"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Soruyu aç"
+        }
+      },
+      "webhookId": "6d5fed48-2fdf-4faa-8eab-efa83efd1d3f"
+    },
+    {
+      "id": "4ff90198-9e96-4115-babe-07823dba671c",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "name": "Hafızayı oku",
+      "position": [
+        235,
+        0
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "TABLO_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Profil",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "anahtar",
+              "lookupValue": "={{ $json.Kod }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1200,
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "1be7cb94-fce7-4cff-812d-40cd81f56f7a",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Soruyu seç",
+      "position": [
+        470,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const qs=[\n  {\n    \"id\": \"K2\",\n    \"label\": \"Eksik kitap sayısı\",\n    \"key\": [\n      14\n    ],\n    \"hints\": [\n      \"Önce üç günün toplamını bul.\",\n      \"Üç günlük toplamı buldun mu? 50 ile bu toplamın farkını al.\",\n      \"Bulduğun sayıyı üç günün toplamına ekle. 50 oluyor mu?\"\n    ],\n    \"solution\": \"9 + 15 + 12 = 36. Hedefe ulaşmak için 50 − 36 = 14 kitap gerekir.\",\n    \"html\": \"<p><strong>Kolay · Kütüphane hedefi</strong></p><pre>Pzt  ███       9\\nSal  █████    15\\nÇar  ████     12\\nHer █ = 3 kitap</pre><p>Grafik üç gündeki ödünç kitap sayılarını gösteriyor. Dört günlük hedef 50 kitap. Perşembe günü en az kaç kitap ödünç verilirse hedefe ulaşılır? İşlemlerini kâğıtta kontrol et.</p>\",\n    \"level\": \"Kolay\"\n  },\n  {\n    \"id\": \"O2\",\n    \"label\": \"Eşitlik km, ucuz servis (A/B), fark TL\",\n    \"key\": [\n      8,\n      \"A\",\n      9\n    ],\n    \"hints\": [\n      \"İki servis için sabit ücret ve kilometre ücretini ayrı yaz.\",\n      \"48 + 6x ile 24 + 9x ifadelerini eşitle. Ardından x yerine 11 yaz.\",\n      \"Eşitlikte iki ücreti, 11 km için de farkın yönünü kontrol et.\"\n    ],\n    \"solution\": \"48 + 6x = 24 + 9x olduğunda x = 8. 11 km’de A 114 TL, B 123 TL. A 9 TL ucuz.\",\n    \"html\": \"<p><strong>Orta · Servis ücretleri</strong></p><p>A servisi açılışta 48 TL, kilometre başına 6 TL alıyor. B servisi açılışta 24 TL, kilometre başına 9 TL alıyor. Ücretler kaç kilometrede eşitlenir? 11 km için hangi servis kaç TL daha ucuzdur? Denklemini kur ve değerleri yerine yazarak kontrol et.</p>\",\n    \"level\": \"Orta\"\n  },\n  {\n    \"id\": \"Z2\",\n    \"label\": \"İlk dakika, A ve B miktarı, önceki dakikada B eksi A\",\n    \"key\": [\n      12,\n      96,\n      120,\n      12\n    ],\n    \"hints\": [\n      \"A azalırken B artıyor. Her depo için zamana bağlı bir ifade yaz.\",\n      \"(60 + 5t) − (180 − 7t) ≥ 24 koşulunu çöz.\",\n      \"Bulduğun dakika ve bir önceki dakika için B − A farklarını karşılaştır.\"\n    ],\n    \"solution\": \"12t − 120 ≥ 24, yani t ≥ 12. 12. dakikada A 96, B 120 litre. 11. dakikada 115 − 103 = 12 litre.\",\n    \"html\": \"<p><strong>Zor · Su depoları</strong></p><p>A deposunda 180 L su var ve dakikada 7 L boşalıyor. B deposunda 60 L su var ve dakikada 5 L doluyor. İki süreç aynı anda başlıyor. B’deki suyun A’dakinden en az 24 L fazla olduğu ilk tam dakika kaçtır? O dakikadaki miktarlarla ve bir dakika öncesiyle kontrol et.</p>\",\n    \"level\": \"Zor\"\n  },\n  {\n    \"id\": \"K3\",\n    \"level\": \"Kolay\",\n    \"html\": \"<p><strong>Kolay · Fidan kampanyası</strong></p><p>Bir okul 120 fidan dikmeyi hedefliyor. Üç sınıf sırasıyla 28, 34 ve 19 fidan dikti. Hedef için daha kaç fidan gerekiyor?</p>\",\n    \"label\": \"Eksik fidan sayısı\",\n    \"key\": [\n      39\n    ],\n    \"hints\": [\n      \"Üç sınıfın diktiği fidanları topla.\",\n      \"120 ile dikilen fidan sayısının farkını bul.\",\n      \"Sonucu dikilenlere ekleyince 120 oluyor mu?\"\n    ],\n    \"solution\": \"28 + 34 + 19 = 81. Hedefe ulaşmak için 120 − 81 = 39 fidan gerekir.\"\n  },\n  {\n    \"id\": \"K4\",\n    \"level\": \"Kolay\",\n    \"html\": \"<p><strong>Kolay · Okuma saati</strong></p><p>Bir öğrenci 180 sayfalık kitabın pazartesi dörtte birini, salı 38 sayfasını okudu. Geriye kaç sayfa kaldı?</p>\",\n    \"label\": \"Kalan sayfa sayısı\",\n    \"key\": [\n      97\n    ],\n    \"hints\": [\n      \"Kitabın dörtte birini bul.\",\n      \"İki günün toplamını 180’den çıkar.\",\n      \"Kalanı iki günde okunan sayfalara ekle.\"\n    ],\n    \"solution\": \"180 ÷ 4 = 45. İki günde 45 + 38 = 83 sayfa okundu. Kalan 180 − 83 = 97 sayfadır.\"\n  },\n  {\n    \"id\": \"O3\",\n    \"level\": \"Orta\",\n    \"html\": \"<p><strong>Orta · Baskı maliyeti</strong></p><p>A firması 90 TL hazırlık ücreti ve her afiş için 4 TL, B firması yalnızca afiş başına 7 TL alıyor. Kaç afişte ücretler eşit olur? 24 afiş için hangi firma kaç TL daha ucuzdur?</p>\",\n    \"label\": \"Eşitlikte afiş sayısı, ucuz firma (A/B), fark TL\",\n    \"key\": [\n      30,\n      \"B\",\n      18\n    ],\n    \"hints\": [\n      \"Her firmanın toplamını afiş sayısına bağlı yaz.\",\n      \"90 + 4x = 7x denklemini çöz. Sonra her tarifede 24 afişi hesapla.\",\n      \"Eşitlikte toplamları ve 24 afişte farkın yönünü doğrula.\"\n    ],\n    \"solution\": \"90 + 4x = 7x için x = 30. 24 afişte A 186 TL, B 168 TL tutar. B 18 TL ucuzdur.\"\n  },\n  {\n    \"id\": \"O4\",\n    \"level\": \"Orta\",\n    \"html\": \"<p><strong>Orta · Bisiklet kiralama</strong></p><p>A istasyonu 40 TL sabit ücret ve saat başına 15 TL alıyor. B istasyonu 10 TL sabit ücret ve saat başına 21 TL alıyor. Kaç saatte maliyet eşitlenir? 8 saat için hangi istasyon kaç TL daha ucuzdur?</p>\",\n    \"label\": \"Eşitlik saati, ucuz istasyon (A/B), fark TL\",\n    \"key\": [\n      5,\n      \"A\",\n      18\n    ],\n    \"hints\": [\n      \"İki maliyeti aynı saat değişkeniyle ifade et.\",\n      \"40 + 15x ile 10 + 21x ifadelerini eşitle. İki maliyeti 8 saat için hesapla.\",\n      \"Eşitlikte maliyetleri ve 8 saatteki farkı kontrol et.\"\n    ],\n    \"solution\": \"40 + 15x = 10 + 21x için x = 5. 8 saatte A 160 TL, B 178 TL tutar. A 18 TL ucuzdur.\"\n  },\n  {\n    \"id\": \"Z3\",\n    \"level\": \"Zor\",\n    \"html\": \"<p><strong>Zor · Bilet bütçesi</strong></p><p>Bir kulübün 460 TL bütçesi var. Ulaşım 75 TL, her bilet 32 TL. En fazla kaç bilet alınır? Kaç TL kalır? Bir bilet daha almak için kaç TL eksik olur?</p>\",\n    \"label\": \"Bilet sayısı, kalan TL, eksik TL\",\n    \"key\": [\n      12,\n      1,\n      31\n    ],\n    \"hints\": [\n      \"Ulaşım ücretini yalnızca bir kez ekle.\",\n      \"75 + 32x ≤ 460 koşulunu sağlayan en büyük tam sayıyı bul.\",\n      \"Bir bilet daha eklersen bütçeyi ne kadar aşıyorsun?\"\n    ],\n    \"solution\": \"75 + 32 × 12 = 459. 12 bilet alınır ve 1 TL kalır. 13 bilet için gereken 491 TL bütçeyi 31 TL aşar.\"\n  },\n  {\n    \"id\": \"Z4\",\n    \"level\": \"Zor\",\n    \"html\": \"<p><strong>Zor · İki takımın puanı</strong></p><p>A takımının 92, B takımının 20 puanı var. Her turda A 3, B 10 puan kazanıyor. B ilk kez hangi turun sonunda A’dan en az 12 puan önde olur? O turdaki puanları ve önceki turda B’nin kaç puan önde olduğunu bul.</p>\",\n    \"label\": \"Tur, A puanı, B puanı, önceki turda B eksi A\",\n    \"key\": [\n      12,\n      128,\n      140,\n      5\n    ],\n    \"hints\": [\n      \"Her takımın toplam puanını tur sayısına bağlı yaz.\",\n      \"20 + 10t − (92 + 3t) ≥ 12 koşulunu çöz.\",\n      \"Bulduğun turla bir önceki turun farklarını karşılaştır.\"\n    ],\n    \"solution\": \"7t − 72 ≥ 12 için t ≥ 12. 12. turda A 128, B 140 puandadır. 11. turda fark 130 − 125 = 5 puandır.\"\n  }\n];\nfunction select(g,p,now) {\n  const id=String(g.Kod || '');\n  if (!/^D0[1-5]$/.test(id)) throw Error('Geçersiz demo kodu');\n  // Sadece boş sorgu yeni profil açabilir. Hata varsa eski alanlara güvenme.\n  const empty=Object.keys(p).length===0;\n  const time=Date.parse(p.tarih);\n  const valid=!('error' in p) && p.anahtar===id && /^[123]$/.test(String(p.duzey))\n    && typeof p.tarih==='string' && Number.isFinite(time) && time<=now\n    && new Date(time).toISOString()===p.tarih;\n  const levels=['Kolay','Orta','Zor'];\n  const level=g.Düzey==='Otomatik' ? (valid ? Number(p.duzey) : 1) : levels.indexOf(g.Düzey)+1;\n  if (!level) throw Error('Geçersiz düzey');\n  // Aynı düzeyde son geçerli sorudan devam et. Düzey değişince ilk soruyu aç.\n  const pool=qs.filter(item=>item.level===levels[level-1]);\n  const index=valid ? pool.findIndex(item=>item.id===p.soru) : -1;\n  const q=pool[(index+1)%pool.length];\n  let signal='İlk çalışma. Sonucu yazmadan önce yöntemini düşün.';\n  if(valid) signal=now-time>=72*3600000\n    ? 'Son çalışmanın üzerinden en az üç gün geçti. Bugün tek bir soruyla başlayabilirsin.'\n    : 'Son önerilen düzey '+p.duzey+'/3.';\n  else if(!empty) signal='Profil okunamadı. Bu oturumda kayıt değişmeyecek.';\n  return {id,level,q,signal,save:empty||valid};\n}\n\nreturn [{json:select($(\"Koç\").first().json,$input.first().json,Date.now())}];"
+      }
+    },
+    {
+      "id": "3a8dc42d-b032-4c8b-a7a5-744625d1c941",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "name": "İlk deneme",
+      "position": [
+        705,
+        0
+      ],
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "soru",
+              "html": "={{ '<p><strong>' + $json.signal + '</strong></p>' + $json.q.html + '<p>Yanıt sırası • ' + $json.q.label + '</p>' }}"
+            },
+            {
+              "fieldLabel": "Yöntem",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Toplama"
+                  },
+                  {
+                    "option": "Fark"
+                  },
+                  {
+                    "option": "Denklem"
+                  },
+                  {
+                    "option": "Eşitsizlik"
+                  },
+                  {
+                    "option": "Emin değilim"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Sonuç",
+              "requiredField": true,
+              "placeholder": "Yalnız değerleri virgülle ayır. Birim yazma."
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "İlk çözüm",
+          "buttonLabel": "İpucu al"
+        }
+      },
+      "webhookId": "4e5b6270-f6d8-463f-abc2-2b44de125ab0"
+    },
+    {
+      "id": "d0e561c7-f89b-4392-acc6-8ccc655271b6",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "İlk kontrol",
+      "position": [
+        940,
+        0
+      ],
+      "parameters": {
+        "jsCode": "function score(s,x) {\n  // Ham yanıtı sonraki aşamaya taşımadan biçimi ve her alanı ayrı denetle.\n  const raw=String(x.Sonuç??'').trim().toUpperCase();\n  const parts=raw.split(/\\s*[,;]\\s*|\\s+/);\n  const valid=parts.length===s.q.key.length && parts.every((v,i)=>\n    typeof s.q.key[i]==='string' ? /^[AB]$/.test(v) : /^\\d{1,4}$/.test(v));\n  const hits=valid ? parts.filter((v,i)=>String(s.q.key[i])===v.replace(/^0+(?=\\d)/,'')).length : 0;\n  const methods=['Toplama','Fark','Denklem','Eşitsizlik','Emin değilim'];\n  const method=methods.includes(x.Yöntem)?x.Yöntem:'Emin değilim';\n  const subtotal=s.q.id==='K2' && valid && Number(parts[0])===36;\n  return {valid,hits,correct:valid&&hits===parts.length,method,subtotal};\n}\n\nconst s=$(\"Soruyu seç\").first().json;return [{json:{s,a:score(s,$input.first().json)}}];"
+      }
+    },
+    {
+      "id": "8caf1dc6-5587-408e-b8d5-6b46369cd80f",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "name": "Mikro öğretim",
+      "position": [
+        1175,
+        0
+      ],
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5.4-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5.4-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "8. sınıf matematik koçusun. K ile başlayan sorular fark, O denklem, Z eşitsizlik gerektirir. Doğruysa kontrol, yöntem uygun değilse kur, işlem hatasında isle seç. Yalnız tek alanlı JSON döndür. Örnek {\"adim\":\"kur\"}"
+            },
+            {
+              "content": "={{ JSON.stringify({soru:$json.s.q.id,yontem:$json.a.method,eslesen:$json.a.hits,dogru:$json.a.correct}) }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1200,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "83ae9e57-bd29-4c19-b190-06632ac85b43",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "İpucunu seç",
+      "position": [
+        1175,
+        330
+      ],
+      "parameters": {
+        "jsCode": "function teach(s,a,out) {\n  // Modelin serbest metnini gösterme. Yalnız izinli adımı hazır ipucuna eşle.\n  const mode=out?.message?.content?.adim;\n  const ai=['kur','isle','kontrol'].includes(mode);\n  const method=['Fark','Denklem','Eşitsizlik'][s.level-1];\n  let hint;\n  if(!a.valid) hint='Biçimi kontrol et. İstenen alanları sırayla, aralarına virgül koyarak yaz.';\n  else if(a.correct) hint='Sonuç doğru. Şimdi doğrula. '+s.q.hints[2];\n  else if(a.subtotal) hint='Üç günün toplamını doğru buldun. 50 ile bu toplamın farkını al.';\n  else {\n    const setup=a.method!==method || (ai && mode==='kur' && a.hits===0);\n    hint='Tekrar düşün. '+s.q.hints[setup ? 0 : 1];\n  }\n  return {...s,a,hint,ai};\n}\n\nconst {s,a}=$(\"İlk kontrol\").first().json;return [{json:teach(s,a,$input.first().json)}];"
+      }
+    },
+    {
+      "id": "e30d571e-be25-4b5e-96e9-cdb2790cd2ef",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "name": "İkinci deneme",
+      "position": [
+        940,
+        330
+      ],
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html",
+              "elementName": "soru",
+              "html": "={{ '<p><strong>' + $json.hint + '</strong></p>' + $json.q.html + '<p>Yanıt sırası • ' + $json.q.label + '</p>' }}"
+            },
+            {
+              "fieldLabel": "Sonuç",
+              "requiredField": true,
+              "placeholder": "Yalnız değerleri virgülle ayır. Birim yazma."
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "İpucuyla yeniden dene",
+          "buttonLabel": "Gelişimimi göster"
+        }
+      },
+      "webhookId": "812f07fb-9df0-4f0e-b7e1-c2b7e255d588"
+    },
+    {
+      "id": "933ab39e-06b2-4805-ad12-1dce35261663",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Süreç izleme",
+      "position": [
+        705,
+        330
+      ],
+      "parameters": {
+        "jsCode": "function score(s,x) {\n  // Ham yanıtı sonraki aşamaya taşımadan biçimi ve her alanı ayrı denetle.\n  const raw=String(x.Sonuç??'').trim().toUpperCase();\n  const parts=raw.split(/\\s*[,;]\\s*|\\s+/);\n  const valid=parts.length===s.q.key.length && parts.every((v,i)=>\n    typeof s.q.key[i]==='string' ? /^[AB]$/.test(v) : /^\\d{1,4}$/.test(v));\n  const hits=valid ? parts.filter((v,i)=>String(s.q.key[i])===v.replace(/^0+(?=\\d)/,'')).length : 0;\n  const methods=['Toplama','Fark','Denklem','Eşitsizlik','Emin değilim'];\n  const method=methods.includes(x.Yöntem)?x.Yöntem:'Emin değilim';\n  const subtotal=s.q.id==='K2' && valid && Number(parts[0])===36;\n  return {valid,hits,correct:valid&&hits===parts.length,method,subtotal};\n}\n\nconst s=$(\"İpucunu seç\").first().json;return [{json:{s,b:score(s,$input.first().json)}}];"
+      }
+    },
+    {
+      "id": "d726cd5b-1435-4833-a33f-62f5428c2e18",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Proaktif hedef",
+      "position": [
+        470,
+        330
+      ],
+      "parameters": {
+        "jsCode": "function finish(s,b) {\n  // İki yanıt da geçerliyse hedefi 1–3 aralığında güncelle.\n  const a=s.a, valid=a.valid&&b.valid;\n  let durum='Biçim kontrolü', duzey=s.level, goal='Biçimi düzelterek yeniden dene.';\n  if(valid && a.correct && b.correct) {\n    durum='İki doğru';\n    duzey=Math.min(3,s.level+1);\n    goal=s.level===3?'Benzer bir eşitsizlik sorusu kur.':'Bir üst düzeyde bir soru çöz.';\n  } else if(valid && b.correct) {\n    durum='Düzeldi'; goal='Aynı düzeyde yeni bir soruyu ipucusuz çöz.';\n  } else if(valid && a.correct) {\n    durum='Yeniden kontrol'; goal='İki yanıtını karşılaştır. İlk çözümünde neyi değiştirdin?';\n  } else if(valid) {\n    durum='Destek gerekli'; duzey=Math.max(1,s.level-1); goal='Önce modeli kur, sonra sayıları yerine yaz. Öğretmeninle kontrol et.';\n  }\n  const summary=durum+' • Eşleşen alanlar '+a.hits+' → '+b.hits+' (toplam '+s.q.key.length+'). '\n    +(valid?s.q.solution:'Puan verilmedi.')+' Hedef '+duzey+'/3. '+goal+(s.ai?'':' Yerel ipucu kullanıldı.');\n  return {anahtar:s.id,duzey,tarih:new Date().toISOString(),durum,soru:s.q.id,save:s.save&&valid,summary};\n}\n\nreturn [{json:finish($input.first().json.s,$input.first().json.b)}];"
+      }
+    },
+    {
+      "id": "7a9c8ae3-b577-44d6-a8c9-7e08ea43cd80",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "name": "Kayıt uygun mu?",
+      "position": [
+        235,
+        330
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "09f9a5b2-fb8a-48b0-ba22-c7d55167f854",
+              "leftValue": "={{ $json.save }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2cd15193-83ec-497b-bc9f-0a654159b602",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "name": "Hafızaya yaz",
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "TABLO_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Profil",
+          "mode": "name"
+        },
+        "operation": "appendOrUpdate",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "anahtar": "={{ $json.anahtar }}",
+            "duzey": "={{ $json.duzey }}",
+            "tarih": "={{ $json.tarih }}",
+            "durum": "={{ $json.durum }}",
+            "soru": "={{ $json.soru }}"
+          },
+          "matchingColumns": [
+            "anahtar"
+          ],
+          "schema": [
+            {
+              "id": "anahtar",
+              "displayName": "anahtar",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "duzey",
+              "displayName": "duzey",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tarih",
+              "displayName": "tarih",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "durum",
+              "displayName": "durum",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "soru",
+              "displayName": "soru",
+              "type": "string",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1200,
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "e40ce867-06c0-46e5-b406-e77103c2eb4f",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "name": "Özet",
+      "position": [
+        -255,
+        330
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Çalışma özeti",
+        "completionMessage": "={{ $('Proaktif hedef').first().json.summary + (!$('Proaktif hedef').first().json.save ? ' Kayıt atlandı.' : $json.error || !$json.anahtar ? ' Kayıt doğrulanamadı.' : ' Profil kaydedildi.') }}",
+        "options": {}
+      },
+      "webhookId": "7c8b97ae-2247-473d-902d-e668a11dde8a"
+    }
+  ],
+  "connections": {
+    "Koç": {
+      "main": [
+        [
+          {
+            "node": "Hafızayı oku",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hafızayı oku": {
+      "main": [
+        [
+          {
+            "node": "Soruyu seç",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soruyu seç": {
+      "main": [
+        [
+          {
+            "node": "İlk deneme",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "İlk deneme": {
+      "main": [
+        [
+          {
+            "node": "İlk kontrol",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "İlk kontrol": {
+      "main": [
+        [
+          {
+            "node": "Mikro öğretim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mikro öğretim": {
+      "main": [
+        [
+          {
+            "node": "İpucunu seç",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "İpucunu seç": {
+      "main": [
+        [
+          {
+            "node": "İkinci deneme",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "İkinci deneme": {
+      "main": [
+        [
+          {
+            "node": "Süreç izleme",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Süreç izleme": {
+      "main": [
+        [
+          {
+            "node": "Proaktif hedef",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Proaktif hedef": {
+      "main": [
+        [
+          {
+            "node": "Kayıt uygun mu?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kayıt uygun mu?": {
+      "main": [
+        [
+          {
+            "node": "Hafızaya yaz",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Özet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hafızaya yaz": {
+      "main": [
+        [
+          {
+            "node": "Özet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "Europe/Istanbul"
+  }
+}
