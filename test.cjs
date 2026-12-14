@@ -72,5 +72,34 @@ test('Bağlantılar',Object.values(flow.connections).every(x=>x.main.flat().ever
 test('Hesap bilgisi yok',flow.nodes.some(x=>x.credentials),false);
 test('Yeniden deneme',flow.nodes.filter(x=>x.retryOnFail).length,2);
 test('Zamanlayıcı',flow.nodes.find(n=>n.type.endsWith('scheduleTrigger')).parameters.rule.interval[0].expression,'0 0 * * * *');
+group='E-posta kanalı';
+const mailCode=js('Gelen kutusu kaydı');
+const runMail=Function('$getWorkflowStaticData','$input','$execution','Date',mailCode.replace('const enabled=false;','const enabled=true;'));
+function sendTrial(id='D01',mode='S2',exec='production',overrides={},age=0){
+ const m={t:t-age,msg:'Deneme',mode};
+ const profile={...sample(),reply:t-D,mail:[m],...overrides};
+ const g={[id]:profile};
+ const run=()=>runMail(()=>g,{all:()=>[{json:{id,mode,msg:'Deneme'}}]},{mode:exec},class extends Date{static now(){return t}})[0].json.email;
+ return [run(),run()];
+}
+test('S1 tek deneme',sendTrial('D01','S1'),[true,false]);
+test('S2 tek deneme',sendTrial(),[true,false]);
+test('S3 tek deneme',sendTrial('D01','S3'),[true,false]);
+for(const mode of ['Bekle','S0','S4'])test(mode+' gönderim yok',sendTrial('D01',mode)[0],false);
+for(const id of ['D02','D03','D04','D05'])test(id+' gönderim yok',sendTrial(id)[0],false);
+for(const x of ['test','manual','cli'])test(x+' gönderim yok',sendTrial('D01','S2',x)[0],false);
+for(const [name,o] of Object.entries({ara:{paused:t+D},destek:{help:true},kapalı:{off:true},saat:{from:19},yanıt:{reply:t}}))test(name+' engeli',sendTrial('D01','S2','trigger',o)[0],false);
+test('Eski daveti tekrarlama',sendTrial('D01','S2','trigger',{},121000)[0],false);
+test('Dağıtımda kapalı',mailCode.includes('const enabled=false;'),true);
+test('Gmail alıcısı boş',flow.nodes.find(x=>x.type.endsWith('gmail')).parameters.sendTo,'');
+test('Otomatik yeniden gönderme kapalı',flow.nodes.find(x=>x.type.endsWith('gmail')).retryOnFail,false);
+const outcome=Function('$getWorkflowStaticData','$input','$',js('Teslim durumunu kaydet'));
+for(const [input,want] of [[{id:'demo'},true],[{error:'bağlantı'},false]]){
+ let g={D01:{mail:[{t}],logs:[]}};
+ const r=outcome(()=>g,{first:()=>({json:input})},()=>({all:()=>[{json:{email:true,t,mode:'S2'}}]}));
+ test('Kabul durumu '+want,r[0].json.accepted,want);
+}
+
+
 const summary=results.length+' / '+results.length+' geçti';
 fs.writeFileSync(path.join(__dirname,'Testler.txt'),[summary,JSON.stringify(counts),'',...results].join('\n')+'\n');console.log(summary,counts);

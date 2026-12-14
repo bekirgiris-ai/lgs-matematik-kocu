@@ -28,7 +28,7 @@ small,.muted{font-size:14px;color:#486272}header small{color:#b7ded3}.item{paddi
 <section id="practice"><h2>Kısa kontrol</h2><p class="muted">Öncelikli konudan tek soru. Sonuç haftalık toplama eklenmez.</p>
 <button data-op="ask" id="ask">Soru getir</button><div id="feedback" role="status"></div><form id="answer" hidden><p id="question"></p><p id="hint"></p><div class="row"><label>Tam sayı yanıtın<input id="value" inputmode="numeric" required autocomplete="off"></label><button>Kontrol et</button></div></form></section>
 <details open><summary>Koç ne zaman ne yaptı?</summary><div id="logs" class="sp"></div></details>
-</div></div><small>ÖDEV1201 / V3 · Yalnızca kurgusal deneme kodları kullan. Bu panel kişisel bilgi istemez.</small></main>
+</div></div><small>ÖDEV1201 / V4 · Yalnızca kurgusal deneme kodları kullan. Bu panel kişisel bilgi istemez.</small></main>
 <script>
 // ÖDEV1201 • Sürüm 3. Aynı kararlar n8n, çevrimdışı arayüz ve testlerde çalışır.
 function motor(){
@@ -195,7 +195,7 @@ function fill(id,list,fn,empty){
 function draw(x){
  if(x.error){text('msg',x.error);return}
  const old=state;state=x;
- text('mode',online?'Bağlı • Yerel n8n / Otomatik takip için panel 60 saniyede bir yenilenir.':'Çevrimdışı prova • Saatleri sen ilerletirsin. Sayfa yenilendiğinde prova silinir.');
+ text('mode',online?'Bağlı • n8n her saat tarar. Panel dakikada bir güncellenir. Yalnız D01 için yapılandırılmışsa e-posta gider.':'Çevrimdışı prova • Saatleri sen ilerletirsin. Sayfa yenilendiğinde prova silinir.');
  text('online',online?'Provaya dön':'n8n’e bağlan');$('tools').hidden=online;
  text('clock',dt(x.now));if(!old||old.week!==x.week){$('period').replaceChildren();for(let i=0;i<12;i++)$('period').add(new Option(a.monday(x.now-i*7*a.D),i))}
  if(!old||old.from!==x.from||old.to!==x.to){$('from').value=x.from;$('to').value=x.to}
@@ -218,7 +218,7 @@ async function send(op='view',extra={},poll=false){
  try{
  const b={idCode:id,op,...extra};let x;
  if(online){if(!poll)text('msg','n8n yanıtı bekleniyor…');
- const r=await fetch('http://localhost:5678/webhook/matematik-kocu-v3',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),signal:AbortSignal.timeout(45000)});
+ const r=await fetch('http://localhost:5678/webhook/matematik-kocu-v4',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),signal:AbortSignal.timeout(70000)});
  if(!r.ok)throw Error();x=await r.json();if(op!=='view')await new Promise(resolve=>setTimeout(resolve,1000));if(!x.decision&&!x.error)throw Error()
  }else x=a.run(profile(),now,b);
  if(!poll){text('msg',op==='answer'?'':x.feedback||'');text('feedback',op==='answer'?x.error||x.feedback||'':'')}

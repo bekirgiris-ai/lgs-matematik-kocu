@@ -1,6 +1,6 @@
 # Proaktif LGS Matematik Koçu
 
-**ÖDEV1201 • Proje Geliştirme ve Dokümantasyon • Sürüm 3**
+**ÖDEV1201 • Proje Geliştirme ve Dokümantasyon • Sürüm 4**
 
 Bir öğrenci geçen hafta üslü ifadelerde 20 sorudan 16’sını, bu hafta 12’sini doğru çözdü. Denklemlerde ise 18 doğrusu var. Koç üslü ifadeleri öne alıyor. Kısa bir soruyla desteğe ihtiyaç olup olmadığını yokluyor. Öğrenciye ne zaman döneceğini ve ne zaman geri çekileceğini de kendisi belirliyor.
 
@@ -36,7 +36,7 @@ flowchart TD
 
 - **Sinyal** panelde görünür, yanıt beklemez. **Eylem** panelin gelen kutusuna bir davet bırakır. Öğrenci kural, işlem veya daha küçük hedef seçebilir. **Geri çekilme** daveti tamamen durdurabilir.
 - Varsayılan temas aralığı İstanbul saatiyle 17.00–20.00. En az 44 saat ara, kayan yedi günde üç davet ve iki yanıtsız davetten sonra dört günlük bekleme uygulanır. Sonra öğrenci dönene kadar yalnızca sinyal kalır. Bunlar pilot ayarlarıdır.
-- Saatlik dal öğrenci paneli kapalıyken de karar verir. Davet açık panelde yenilenir veya geçerli olduğu sürece sonraki açılışta görünür. E-posta, SMS ve öğretmen bildirimi gönderilmez.
+- Saatlik dal öğrenci paneli kapalıyken de karar verir. Davet açık panelde yenilenir veya geçerli olduğu sürece sonraki açılışta görünür. D01 için S1–S3 davetleri ayrıca Gmail üzerinden iletilebilir. S0, S4, bekleme, elle prova ve diğer kodlar bu kanalı kullanmaz.
 - Haftalık toplamlar ve tanı soruları ayrı saklanır. Altı konu ve üç düzeyde 18 sabit soru vardır. Tek sorudan ustalık sonucu çıkarılmaz.
 
 ## Kurulum ve sınırlar
@@ -45,11 +45,19 @@ Yalnızca yerel ve kurgusal bir gösterim içindir. **D01–D05 kimlik doğrulam
 
 1. n8n’e [Koc.json](Koc.json) dosyasını aktarın. Sınıf provası dalı zaman akışını belleğe yazmadan gösterir.
 2. İsteğe bağlı olarak **İpucu türü** düğümünde OpenAI hesabı seçin. Model yalnızca iki hazır ipucundan birini seçer. Erişim yoksa yerel ipucu kullanılır. Math.js yalnızca soru bankasındaki sabit işlemi alır.
-3. Saatlik takip için akışı yerel n8n’de yayımlayın. Panelde **n8n’e bağlan** seçeneğini kullanın. Varsayılan adres http://localhost:5678/webhook/matematik-kocu-v3 olur. Prova kayıtları çevrimiçi moda taşınmaz.
+3. Saatlik takip için akışı yerel n8n’de yayımlayın. Panelde **n8n’e bağlan** seçeneğini kullanın. Varsayılan adres http://localhost:5678/webhook/matematik-kocu-v4 olur. Prova kayıtları çevrimiçi moda taşınmaz.
 4. n8n’in ortak iş akışı belleği küçük ve sıralı denemeler içindir. Hızlı eşzamanlı istekler kayıt çakışmasına yol açabilir. Çok kullanıcılı pilot için işlemsel veritabanı ve yetkilendirme gerekir. [Profil.csv](Profil.csv) örnek girdidir. Otomatik içe aktarılmaz.
+
+## E-posta kanalı
+
+Paylaşım kopyasında gönderim kapalıdır. İzinli bir test adresi ve kendi hesabınızı **Öğrenciye Gmail daveti** düğümüne girip düğümü etkinleştirin. **Gelen kutusu kaydı** içinde `const enabled=false` değerini `const enabled=true` yapın. Değişiklikleri yayımlayın. Adresi veya hesap bilgilerini herkese açık kopyaya aktarmayın.
+
+D01 için ilk çalışma kaydı gerekir. Panelde ara verme ve takibi kapatma seçenekleri bulunur. Yanıtlar panelden alınır. Gmail onayı gelmezse aynı davet otomatik olarak tekrar gönderilmez. Bu akış başka koçların davetlerini saymaz. Birden fazla akış aynı adrese yazıyorsa toplam ileti sayısı artabilir.
 
 ## Doğrulama
 
-- [Yerel testler](test.cjs) için Node.js ile proje klasöründe `node test.cjs` çalıştırın. 113 kontrolün [sonuçları](Testler.txt) yeniden yazılır.
-- [Yalıtılmış n8n denemeleri](Canli_Testler.md) iş akışı, API, zamanlayıcı ve gözlenen sınırları açıklar. Önceki araştırma testleri bu sayıya katılmamıştır.
+Canlı n8n denemesinde Math.js işlemi doğruladı ve OpenAI ipucunu seçti. Gmail ayrı bir bağlantı testinde iletiyi gönderildi olarak işaretledi. Zamanlayıcı, gerçek e-posta göndermeyen hızlandırılmış bir kopyada sınandı.
+
+- [Yerel testler](test.cjs) için Node.js ile proje klasöründe `node test.cjs` çalıştırın. 137 kontrolün [sonuçları](Testler.txt) yeniden yazılır.
+- [Canlı ve yalıtılmış n8n denemeleri](Canli_Testler.md) iş akışı, API, zamanlayıcı ve gözlenen sınırları açıklar. Önceki araştırma testleri bu sayıya katılmamıştır.
 - [Kurulum kılavuzu](Kilavuz.pdf) örnek oturumu, teknik ayrıntıları ve sorun gidermeyi içerir.

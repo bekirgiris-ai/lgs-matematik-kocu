@@ -1,5 +1,5 @@
-113 / 113 geçti
-{"Haftalık veri":18,"Soru bankası":54,"Temas kararı":27,"Hata ve bütünlük":14}
+137 / 137 geçti
+{"Haftalık veri":18,"Soru bankası":54,"Temas kararı":27,"Hata ve bütünlük":14,"E-posta kanalı":24}
 
 Haftalık veri | Yeni kod | "S0" | GEÇTİ
 Haftalık veri | İki konu iki hafta | 3 | GEÇTİ
@@ -114,3 +114,27 @@ Hata ve bütünlük | Bağlantılar | true | GEÇTİ
 Hata ve bütünlük | Hesap bilgisi yok | false | GEÇTİ
 Hata ve bütünlük | Yeniden deneme | 2 | GEÇTİ
 Hata ve bütünlük | Zamanlayıcı | "0 0 * * * *" | GEÇTİ
+E-posta kanalı | S1 tek deneme | [true,false] | GEÇTİ
+E-posta kanalı | S2 tek deneme | [true,false] | GEÇTİ
+E-posta kanalı | S3 tek deneme | [true,false] | GEÇTİ
+E-posta kanalı | Bekle gönderim yok | false | GEÇTİ
+E-posta kanalı | S0 gönderim yok | false | GEÇTİ
+E-posta kanalı | S4 gönderim yok | false | GEÇTİ
+E-posta kanalı | D02 gönderim yok | false | GEÇTİ
+E-posta kanalı | D03 gönderim yok | false | GEÇTİ
+E-posta kanalı | D04 gönderim yok | false | GEÇTİ
+E-posta kanalı | D05 gönderim yok | false | GEÇTİ
+E-posta kanalı | test gönderim yok | false | GEÇTİ
+E-posta kanalı | manual gönderim yok | false | GEÇTİ
+E-posta kanalı | cli gönderim yok | false | GEÇTİ
+E-posta kanalı | ara engeli | false | GEÇTİ
+E-posta kanalı | destek engeli | false | GEÇTİ
+E-posta kanalı | kapalı engeli | false | GEÇTİ
+E-posta kanalı | saat engeli | false | GEÇTİ
+E-posta kanalı | yanıt engeli | false | GEÇTİ
+E-posta kanalı | Eski daveti tekrarlama | false | GEÇTİ
+E-posta kanalı | Dağıtımda kapalı | true | GEÇTİ
+E-posta kanalı | Gmail alıcısı boş | "" | GEÇTİ
+E-posta kanalı | Otomatik yeniden gönderme kapalı | false | GEÇTİ
+E-posta kanalı | Kabul durumu true | true | GEÇTİ
+E-posta kanalı | Kabul durumu false | false | GEÇTİ
