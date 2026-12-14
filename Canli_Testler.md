@@ -1,47 +1,43 @@
-# Sürüm 4 • 14 Aralık 2026
+# V5 deneme kaydı
 
-## Canlı n8n 2.42.6
+14 Aralık 2026 • n8n 2.42.6 • Yerel Docker • Kurgusal profiller
 
-Yayımlanan akışta kurgusal D05 koduyla 20 soru, 12 doğru, 6 yanlış ve 2 boş kaydedildi. Üslü ifadelerde 2³ × 2² sorusuna önce 10 girildi. Math.js anahtarı doğruladı. OpenAI düğümünden geçerli seçim alındı ve “Tabanlar aynı. Üsleri topla.” ipucu gösterildi. Ardından 32 yazıldı. Sonraki okumada düzeltme kaydı doğrulandı. Bu test kodunun takibi kapatıldı.
+## 1. Canlı karar ajanı ve kısa soru
 
-## E-posta kanalının sınanması
+Yayımlanmış V5 akışına D05 koduyla sıralı istek gönderdim. Bu kodda e-posta kapalıdır. Model olarak GPT-5.4-mini kullandım.
 
-Yalıtılmış kopyada gerçek Gmail düğümü, başarılı yanıt üreten bir test düğümüyle değiştirildi. Saatlik tarama 10 saniyeye indirildi ve 25 saatlik bekleme canlandırıldı. D01 için S2 daveti ve benzetimli onay görüldü. Yeniden okumada ikinci bir gönderim görülmedi. Gerçek akış her saat başında çalışır.
+| Girdi | Modelin önerisi | Uygulamanın o anki kararı |
+|---|---|---|
+| Önceki hafta üslü ifadeler, 20 soruda 16 doğru ve 4 yanlış | S0, 24 saat | S0. Davet yok. |
+| Bu hafta denklemler, 20 soruda 18 doğru ve 2 yanlış | S0, 48 saat | S0. Davet yok. |
+| Bu hafta üslü ifadeler, 20 soruda 12 doğru, 6 yanlış ve 2 boş | Üslü ifadeler, S2, 24 saat | Bekle. Son işlemden sonra yeterli süre geçmedi. |
+| 2³ × 2² sorusunda önce 10 | İlk hazır ipucu | Math.js anahtarı doğruladı. “Tabanlar aynı. Üsleri topla.” göründü. |
+| İkinci denemede 32 | S2, 24 saat ve yeni çalışma planı | İpucuyla düzeldi. Haftalık kayıt değişmedi. |
 
-### Gerçek Gmail bağlantı testi
+### Üçüncü kayıttan sonra
 
-İlk girişimde Google yeniden yetkilendirme istedi. Hesap yeniden bağlandıktan sonra aynı n8n Gmail bağlantısı ve izinli test adresiyle ayrı bir manuel akış çalıştırıldı. Gmail bir ileti kimliği döndürdü ve iletiye `SENT` etiketi verdi. Akışın sonuç alanları `accepted=true`, `sent=true` ve `problem=null` oldu.
+Modelin hazırladığı davet “İstersen üslü ifadelerde en çok zorlandığın adımı birlikte seçelim.” oldu. Bu metin bir öneriydi. Uygulama o anda davet göndermedi. Bu örnekte kod tek aday belirledi. Birden çok uygun aday olduğunda model adaylar arasından seçim yapabilir.
 
-Bu sonuç gönderimi doğrular. Alıcının gelen kutusu veya spam klasörü kontrol edilmedi. Test iletisi bir çalışma daveti değildi. Zamanlayıcı ile Gmail ayrı ayrı sınandı. Gerçek saatinde oluşan bir davetin uçtan uca teslimi sınanmadı.
+### Öğrenci 32 yazdıktan sonra
 
- [Yerel testlerin](Testler.txt) 24 tanesi e-posta yönlendirme ve hata koşullarıyla ilgilidir.
+Model “Önce bir örneği adım adım çöz. Sonra benzer 3 soruyu tek başına dene ve kontrol et.” planını verdi. Tekrar okuduğumda üç konu satırı, kısa kontroldeki düzeltme ve modelin önerisi duruyordu. Ara verme ve takip kapatma işlemlerinden sonra karar Bekle oldu. D05 deneme profilini kapalı bıraktım.
 
-## Önceki sürümün karşılaştırma kaydı
+Modelin yorumunun doğruluğu her seferinde ayrıca değerlendirilmelidir. Örneğin ipucuyla düzeltmeden sonra henüz net toparlanma görmediğini yazdı. Bir sorudan uzun dönemli sonuç çıkarılamaz. Aynı giriş farklı bir metin veya kontrol süresi üretebilir.
 
-### V3 için yalıtılmış n8n denemeleri
+## 2. Hesap bilgileri olmadan temiz kurulum
 
-14 Aralık 2026 • n8n 2.42.6 • Yerel Docker • Kurgusal deneme kodları
+Paylaşılacak akışı ayrı bir n8n ortamına aldım. İlk açılışta sunucudan HTTP 500 hatası geldi. Kesin nedeni belirleyemedim. Yeni ve boş bir kurulumda açılışın tamamlanmasını bekledim. D02 ile ilk okuma, kayıt, ikinci okuma, soru, iki yanıt ve son okuma isteklerinin yedisi de HTTP 200 döndürdü. OpenAI bağlantısı olmadığı için yerel plan ve hazır ipucu kullanıldı. Math.js yanıt verdi. Son okumada bir haftalık satır ve bir kısa kontrol kaldı.
 
-### Öğrenci yolu
+## 3. V5 zamanlayıcısının hızlandırılmış denemesi
 
-Yeni ve geçici bir n8n örneğine akış içe aktarıldı, yayımlandı ve yerel webhook’a sıralı POST istekleri gönderildi. Test kopyasının sabit bir iş akışı kimliği vardı. Kişisel bağlantı eklenmedi. Panelin gerçek öğrenci kullanımına uygunluğu ölçülmedi.
+Yalnızca geçici deneme kopyasında taramayı 10 saniyeye indirdim. İzinli saatleri bütün güne genişlettim ve son yanıttan 25 saat geçtiğini varsaydım. Canlı D05 oturumundaki S2 önerisini sabit girdi olarak kullandım. D01’in Gmail düğümünü gerçek mesaj göndermeyen bir işlemle değiştirdim. Bu işlem örnek bir ileti kimliği döndürdü.
 
-| Adım | Gözlem |
-|---|---|
-| D02, üslü ifadeler 20/12/6/2, denklemler 20/18/2/0 | İki satır kalıcı olarak okundu. Koç üslü ifadeleri seçti. Sayılar toplam, doğru, yanlış ve boş sırasındadır. |
-| Soru isteği | 2³ × 2² açıldı. |
-| 10 girildi | Math.js ile kontrol yapıldı. OpenAI hesabı olmayan ortamda “Tabanlar aynı. Üsleri topla.” yerel ipucu geldi. |
-| 32 girildi | Math.js ile kontrol edildi. “İpucuyla düzeldi” kaydedildi. Hedef ipucusuz 3 benzer soru oldu. |
-| Yeni okuma | Soru kapalı, iki haftalık konu kaydı ve düzeltilen tanı sonucu görüldü. |
-| Ara ve devam | Ara sırasında etkin hedef kayboldu. Devam seçilince hedef geri geldi. |
-| 20/13/6/2 | Toplam 21 olduğu için doğrulama uyarısı döndü. |
+İlk okumada bir S2 daveti ve benzetimli kabul kaydı gördüm. Sonraki okumada “44 saatlik aralık dolmadı.” gerekçesi vardı. İkinci davet oluşmadı. Bu sonuç gerçek posta teslimi anlamına gelmez. Yayımlanan akış normal saatleri ve gerçek zamanı kullanır.
 
-### Zamanlayıcı yolu
+## 4. Önceki Gmail bağlantı sınaması
 
-Ayrı bir test kopyasında zamanlayıcı 15 saniyede bir çalıştırıldı ve karar anı 15 Ocak 2027 saat 18.00 olarak benzetildi. D01 için denklem kaydı ve yanıtı verildikten sonra zamanlayıcı güncel hafta kaydı olmadığını saptadı. Günlükte önce S1, sonraki taramada 44 saat sınırı nedeniyle Bekle görüldü. Bu gözlem hızlandırılmıştır. V3 akışında tarama her saat başındadır ve gerçek sistem saati kullanılır.
+V4 aşamasında aynı n8n Gmail bağlantısı yeniden yetkilendirildi. Tek seferlik ayrı testte Gmail bir ileti kimliği ve `SENT` etiketi döndürdü. Alıcının kutusu kontrol edilmedi. V5 için ikinci bir test iletisi göndermedim. V5’in gerçek saatli bir davetinin uçtan uca teslimini henüz ölçmedim.
 
-### Sınırlar ve düzeltmeler
+## 5. Yerel doğrulama
 
-- İlk kopyada Math.js isteği 4,8 saniyede zaman aşımına uğradı. Yerel anahtar devreye girdi. Son kopyada süre 14 saniyeye çıkarıldı ve D04 ile D02 denemelerinde dış servis kullanıldı.
-- D04 için aralıksız okuma isteği bir kez önceki durumu döndürdü. Sonraki istekte yeni kayıt göründü. Panelde yazma sonrasında bir saniye beklendi. D02 denemesinde 1,25 saniye arayla güncel kayıt okundu. Bu önlem eşzamanlılık garantisi vermez.
-- V3 denemesinde canlı OpenAI yanıtı, gerçek e-posta gönderimi ve bir hafta boyunca kesintisiz çalışma sınanmadı. Öğrenci başarısında gelişim iddiası yoktur.
+[Otomatik kontroller](test.cjs) iş akışının kendi kodunu ve kurgusal girdileri kullanır. 18 haftalık veri, 54 soru, 27 temas kararı, 14 hata ve bütünlük, 24 e-posta ve 26 karar ajanı kontrolü geçti. [Ayrıntılı sonuçlar](Testler.txt) canlı denemelerden ayrıdır. Bu 163 kontrolün hiçbiri öğrenci sayısı veya öğrenme başarısı ölçümü değildir.

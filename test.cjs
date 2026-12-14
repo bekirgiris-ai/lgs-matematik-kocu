@@ -68,7 +68,7 @@ test('Yerel yedek',probe(sample(),32).feedback.includes('Yerel'),true);
 test('Deneme paneli aynı kurallar',html.includes(source),true);
 test('Saatlik motor aynı',js('Teması yeniden değerlendir').includes(source),true);
 test('Prova',Function(js('Zamanı hızlandır'))().map(x=>x.json.mode),['Bekle','S2','Bekle','S2','Bekle','S0']);
-test('Bağlantılar',Object.values(flow.connections).every(x=>x.main.flat().every(y=>flow.nodes.some(z=>z.name===y.node))),true);
+test('Bağlantılar',Object.values(flow.connections).every(x=>Object.values(x).flat(2).every(y=>flow.nodes.some(z=>z.name===y.node))),true);
 test('Hesap bilgisi yok',flow.nodes.some(x=>x.credentials),false);
 test('Yeniden deneme',flow.nodes.filter(x=>x.retryOnFail).length,2);
 test('Zamanlayıcı',flow.nodes.find(n=>n.type.endsWith('scheduleTrigger')).parameters.rule.interval[0].expression,'0 0 * * * *');
@@ -100,6 +100,27 @@ for(const [input,want] of [[{id:'demo'},true],[{error:'bağlantı'},false]]){
  test('Kabul durumu '+want,r[0].json.accepted,want);
 }
 
+
+group='Karar ajanı';
+p=sample();log(p,16,0,1);log(p,18,1);const brief=a.summary(p,t);
+const rec={oncelikli_konu:'Üslü ifadeler',performans_degerlendirmesi:'Düşüş var.',mudahale_turu:'S2',mudahale_gerekli:true,karar_gerekcesi:'Üslü ifadelerde düşüş var.',calisma_plani:'İki örnek incele.',ogrenci_mesaji:'Birlikte bir soru çözelim mi?',sonraki_kontrol_saat:48};
+test('Yalnız öncelikli aday',brief.adaylar,['Üslü ifadeler']);
+test('Önceki hafta',brief.konular[0].onceki.dogru,16);
+test('Özette yalnız izinli alanlar',Object.keys(brief).sort(),['adaylar','konular','son_yedi_gunde_davet','yanitsiz']);
+test('Geçerli plan',a.checkAdvice(JSON.stringify(rec),brief),rec);
+test('Bozuk JSON',a.checkAdvice('{',brief),null);
+for(const [key,val] of Object.entries({oncelikli_konu:'Denklemler',mudahale_turu:'S3',mudahale_gerekli:false,sonraki_kontrol_saat:0,ogrenci_mesaji:'Bir bağlantı https://example.org',calisma_plani:'',fazla:1}))test('Ret '+key,a.checkAdvice({...rec,[key]:val},brief),null);
+for(const msg of ['Seni 22 kez uyardım.','a@b.com','<html>','Şifreni paylaş','x'.repeat(181)])test('İleti süzgeci '+msg.slice(0,5),a.checkAdvice({...rec,ogrenci_mesaji:msg},brief),null);
+p.advice={...rec,k:0,t};test('Plan değişti',a.snapshot(p,t).plan[0].job,rec.calisma_plani);
+test('24 saat erken',a.decide(p,t+D).mode,'Bekle');
+test('48 saatte davet',a.decide(p,t+2*D).msg,rec.ogrenci_mesaji);
+test('Sessiz saat üstün',a.decide(p,t+2*D+3*H).mode,'Bekle');
+p.advice.mudahale_turu='S0';p.advice.mudahale_gerekli=false;
+test('Yapay zekâ sessiz kalır',a.tick(p,t+2*D).mode,'S0');
+test('Bir hafta sonra yeni kayıt istenir',a.tick(p,t+7*D).mode,'S1');
+a.run(p,t+7*D,{op:'off'});test('Takip kapalıyken öneri yok',a.snapshot(p,t+8*D).advice,null);
+test('Ana talimat birebir',read('ANA_PROMPT.md').includes(flow.nodes.find(n=>n.type.endsWith('.agent')).parameters.options.systemMessage),true);
+test('Gmail paylaşımda devre dışı',flow.nodes.find(n=>n.type.endsWith('.gmail')).disabled,true);
 
 const summary=results.length+' / '+results.length+' geçti';
 fs.writeFileSync(path.join(__dirname,'Testler.txt'),[summary,JSON.stringify(counts),'',...results].join('\n')+'\n');console.log(summary,counts);

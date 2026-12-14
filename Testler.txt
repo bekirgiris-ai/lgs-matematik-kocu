@@ -1,5 +1,5 @@
-137 / 137 geçti
-{"Haftalık veri":18,"Soru bankası":54,"Temas kararı":27,"Hata ve bütünlük":14,"E-posta kanalı":24}
+163 / 163 geçti
+{"Haftalık veri":18,"Soru bankası":54,"Temas kararı":27,"Hata ve bütünlük":14,"E-posta kanalı":24,"Karar ajanı":26}
 
 Haftalık veri | Yeni kod | "S0" | GEÇTİ
 Haftalık veri | İki konu iki hafta | 3 | GEÇTİ
@@ -138,3 +138,29 @@ E-posta kanalı | Gmail alıcısı boş | "" | GEÇTİ
 E-posta kanalı | Otomatik yeniden gönderme kapalı | false | GEÇTİ
 E-posta kanalı | Kabul durumu true | true | GEÇTİ
 E-posta kanalı | Kabul durumu false | false | GEÇTİ
+Karar ajanı | Yalnız öncelikli aday | ["Üslü ifadeler"] | GEÇTİ
+Karar ajanı | Önceki hafta | 16 | GEÇTİ
+Karar ajanı | Özette yalnız izinli alanlar | ["adaylar","konular","son_yedi_gunde_davet","yanitsiz"] | GEÇTİ
+Karar ajanı | Geçerli plan | {"oncelikli_konu":"Üslü ifadeler","performans_degerlendirmesi":"Düşüş var.","mudahale_turu":"S2","mudahale_gerekli":true,"karar_gerekcesi":"Üslü ifadelerde düşüş var.","calisma_plani":"İki örnek incele.","ogrenci_mesaji":"Birlikte bir soru çözelim mi?","sonraki_kontrol_saat":48} | GEÇTİ
+Karar ajanı | Bozuk JSON | null | GEÇTİ
+Karar ajanı | Ret oncelikli_konu | null | GEÇTİ
+Karar ajanı | Ret mudahale_turu | null | GEÇTİ
+Karar ajanı | Ret mudahale_gerekli | null | GEÇTİ
+Karar ajanı | Ret sonraki_kontrol_saat | null | GEÇTİ
+Karar ajanı | Ret ogrenci_mesaji | null | GEÇTİ
+Karar ajanı | Ret calisma_plani | null | GEÇTİ
+Karar ajanı | Ret fazla | null | GEÇTİ
+Karar ajanı | İleti süzgeci Seni  | null | GEÇTİ
+Karar ajanı | İleti süzgeci a@b.c | null | GEÇTİ
+Karar ajanı | İleti süzgeci <html | null | GEÇTİ
+Karar ajanı | İleti süzgeci Şifre | null | GEÇTİ
+Karar ajanı | İleti süzgeci xxxxx | null | GEÇTİ
+Karar ajanı | Plan değişti | "İki örnek incele." | GEÇTİ
+Karar ajanı | 24 saat erken | "Bekle" | GEÇTİ
+Karar ajanı | 48 saatte davet | "Birlikte bir soru çözelim mi?" | GEÇTİ
+Karar ajanı | Sessiz saat üstün | "Bekle" | GEÇTİ
+Karar ajanı | Yapay zekâ sessiz kalır | "S0" | GEÇTİ
+Karar ajanı | Bir hafta sonra yeni kayıt istenir | "S1" | GEÇTİ
+Karar ajanı | Takip kapalıyken öneri yok | null | GEÇTİ
+Karar ajanı | Ana talimat birebir | true | GEÇTİ
+Karar ajanı | Gmail paylaşımda devre dışı | true | GEÇTİ

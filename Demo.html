@@ -9,8 +9,8 @@ small,.muted{font-size:14px;color:#486272}header small{color:#b7ded3}.item{paddi
 #invite{background:#ffefc3;border:1px solid #e4b85a}#ribbon{padding:14px 0}#decision{border-left:5px solid #087568}#question{font-weight:bold;font-size:19px}.sp{margin-top:12px}#logs{font-size:14px}#tasks .item:first-child b{font-size:18px}#demo{color:#8e4d12;background:#fff5de}#clock{color:#07574d}#online{background:#fed38a;color:#103148}header select{font-size:16px}#feedback{color:#91500c;font-weight:600;margin:10px 0}
 @media(max-width:820px){.grid{display:block}main,header>div{padding:14px}section{padding:15px}label{min-width:76px}.row{gap:6px}}
 </style>
-<header><div class="row" style="align-items:center;justify-content:space-between"><div><small>LGS MATEMATİK KOÇU</small><h1>Çalışma günlüğüm</h1></div><div class="row"><select aria-label="Öğrenci kodu" id="idCode"><option>D01</option><option>D02</option><option>D03</option><option>D04</option><option>D05</option></select><button id="online">n8n’e bağlan</button></div></div></header>
-<main><div id="mode"></div>
+<header><div class="row" style="align-items:center;justify-content:space-between"><div><small>LGS MATEMATİK KOÇU V5</small><h1>Çalışma günlüğüm</h1></div><div class="row"><select aria-label="Öğrenci kodu" id="idCode"><option>D01</option><option>D02</option><option>D03</option><option>D04</option><option>D05</option></select><button id="online">n8n’e bağlan</button></div></div></header>
+<main><p class="muted">D01–D05 ayrı deneme profilleridir. Yalnız D01 e-posta alabilir. Gerçek öğrenci bilgisi girme.</p><div id="mode"></div>
 <div class="row" id="ribbon"><strong id="clock"></strong><div class="row" id="tools"><button id="demo">Örnek hafta yükle</button><button data-step="24" class="alt">+24 saat</button><button data-step="48" class="alt">+48 saat</button><button data-step="96" class="alt">+4 gün</button><button class="alt" id="reset">Sıfırla</button></div></div>
 <div id="msg" role="status"></div><section id="invite" hidden aria-live="polite"><h2 id="invTitle"></h2><p id="invText"></p><div class="row"><button id="action">Birlikte bakalım</button><button data-op="pause" class="alt">7 gün ara ver</button></div></section>
 <div class="grid"><div>
@@ -24,13 +24,13 @@ small,.muted{font-size:14px;color:#486272}header small{color:#b7ded3}.item{paddi
 <div class="row sp"><button data-op="pause" class="alt">7 gün ara</button><button data-op="off" class="alt">Takibi kapat</button><button data-op="resume">Devam et</button><button data-op="help" class="alt">Öğretmen desteği istiyorum</button></div><small>Destek seçimi soruları durdurur. Öğretmene mesaj gönderilmez.</small></details>
 </div><div>
 <section id="decision"><h2 id="dTitle"></h2><p id="why"></p><div id="signal"></div><small id="due"></small></section>
-<section><h2>Çalışma planım</h2><div id="tasks"></div><div id="adapt" hidden><p class="muted sp">Planı birlikte değiştirelim</p><div class="row"><button data-choice="0" class="alt">Kural zor</button><button data-choice="1" class="alt">İşlem zor</button><button data-choice="2" class="alt">Hedefi küçült</button></div></div></section>
+<section id="ai" hidden><h2 id="aiSource"></h2><p id="aiSummary"></p><p id="aiWhy"></p><small id="aiWhen"></small></section><section><h2>Çalışma planım</h2><div id="tasks"></div><div id="adapt" hidden><p class="muted sp">Planı birlikte değiştirelim</p><div class="row"><button data-choice="0" class="alt">Kural zor</button><button data-choice="1" class="alt">İşlem zor</button><button data-choice="2" class="alt">Hedefi küçült</button></div></div></section>
 <section id="practice"><h2>Kısa kontrol</h2><p class="muted">Öncelikli konudan tek soru. Sonuç haftalık toplama eklenmez.</p>
 <button data-op="ask" id="ask">Soru getir</button><div id="feedback" role="status"></div><form id="answer" hidden><p id="question"></p><p id="hint"></p><div class="row"><label>Tam sayı yanıtın<input id="value" inputmode="numeric" required autocomplete="off"></label><button>Kontrol et</button></div></form></section>
 <details open><summary>Koç ne zaman ne yaptı?</summary><div id="logs" class="sp"></div></details>
 </div></div><small>ÖDEV1201 / V4 · Yalnızca kurgusal deneme kodları kullan. Bu panel kişisel bilgi istemez.</small></main>
 <script>
-// ÖDEV1201 • Sürüm 3. Aynı kararlar n8n, çevrimdışı arayüz ve testlerde çalışır.
+// ÖDEV1201 • Sürüm 5. Aynı kararlar n8n, çevrimdışı arayüz ve testlerde çalışır.
 function motor(){
 const H=3600000,D=24*H;
 const topics=['Üslü ifadeler','Denklemler','Eşitsizlikler','Kareköklü ifadeler','Olasılık','Yüzdeler'];
@@ -60,8 +60,46 @@ const day=t=>new Date(t+3*H).toISOString().slice(0,10);
 const monday=t=>day(t-((new Date(t+3*H).getUTCDay()+6)%7)*D);
 const initial=t=>({start:t,from:17,to:20,paused:0,off:false,help:false,rows:[],probes:[],mail:[],logs:[],reply:t,task:null});
 const ok=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
+// Kişi kodu, adres, serbest metin, ham yanıt ve zaman damgaları modele gitmez.
+function summary(p,t){
+ const list=stats(p,t),pool=list.filter(x=>x.active);
+ const pack=r=>r?{toplam:r.n,dogru:r.d,yanlis:r.y,bos:r.z}:null;
+ const support=pool.some(x=>x.concern);
+ const rows=list.map(x=>{
+  const recent=p.probes.filter(q=>q.k===x.k&&q.t>=x.r.t).slice(-2).map(q=>q.result);
+  const modes=['S0'];
+  if(x.concern)modes.push('S2');
+  if(recent.length===2&&recent.every(r=>r==='destek'))modes.push('S3');
+  if(x.r.n<10)modes.push('S1');
+  return {konu:x.name,son:pack(x.r),onceki:pack(x.prev),kisa_kontroller:recent,guncel:x.active,izin:modes};
+ });
+ return {adaylar:pool.filter(x=>!support||x.concern).map(x=>x.name),konular:rows,
+   son_yedi_gunde_davet:p.mail.filter(m=>t-m.t<7*D).length,yanitsiz:p.mail.filter(m=>m.t>p.reply).length};
+}
+function checkAdvice(raw,s){
+ try{
+  const x=typeof raw==='string'?JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,'')):raw;
+  if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).length!==8)return null;
+  const mode=x.mudahale_turu,topic=x.oncelikli_konu;
+  if(!s.adaylar.includes(topic)||!s.konular.find(r=>r.konu===topic)?.izin.includes(mode))return null;
+  if(x.mudahale_gerekli!==(mode!=='S0')||![24,48,72].includes(x.sonraki_kontrol_saat))return null;
+  for(const key of ['performans_degerlendirmesi','karar_gerekcesi','calisma_plani','ogrenci_mesaji']){
+   const v=x[key];
+   if(typeof v!=='string'||v.trim().length<5||v.length>(key==='ogrenci_mesaji'?180:220))return null;
+   if(/[<>@\x00-\x1f]|https?:|www\.|\w\.[a-z]{2,}|telefon|şifre|adres|e-posta|tembel|başarısız|beceriksiz|zorundasın/i.test(v))return null;
+  }
+  if(/[\d%]/.test(x.ogrenci_mesaji))return null;
+  return x;
+ }catch{return null}
+}
+function advice(p,t){
+ const z=p.advice;
+ return z&&!p.off&&!p.help&&p.paused<=t&&!p.choice&&t>=z.t&&t-z.t<7*D&&
+ p.rows.some(r=>r.k===z.k&&r.week>=monday(t-7*D))?z:null;
+}
+
 function stats(p,t){
- return topics.map((name,k)=>{
+ const z=advice(p,t);return topics.map((name,k)=>{
   // Her pazartesi ve konu için tek toplam. Tekrar giriş aynı haftayı düzeltir.
   const rows=p.rows.filter(r=>r.k===k).sort((a,b)=>b.week.localeCompare(a.week));
   if(!rows.length)return null;
@@ -78,7 +116,7 @@ function stats(p,t){
   const reason=name+' için '+r.n+' soruda '+r.d+' doğru (%'+Math.round(rate*100)+'). '+(drop?'Önceki kayda göre düşüş var. ':'')+(trouble?'İpucundan sonra da zorlandın.':fixed?'İpucuyla düzelttin.':good?'İlk denemede doğru yanıtladın.':r.n<10?'Örnek az.':'');
   const job=trouble?'Bir çözümlü örneği incele. Ardından 3 temel soru çöz.':fixed?'İpucu olmadan benzer 3 soru dene.':concern?'İki yanlışını incele ve 5 soru çöz.':r.n<10?'Dağılımı görmek için 3 soru daha kaydet.':'Sonraki çalışmanda 5 karma soru çöz.';
   return {name,k,r,rate,delta,level,risk,concern,reason,job,last,drop,prev,good,active};
- }).filter(Boolean).sort((a,b)=>Number(b.active)-Number(a.active)||Number(b.concern)-Number(a.concern)||b.risk-a.risk||a.k-b.k);
+ }).filter(Boolean).sort((a,b)=>Number(b.k===(p.choice?.k??z?.k))-Number(a.k===(p.choice?.k??z?.k))||Number(b.active)-Number(a.active)||Number(b.concern)-Number(a.concern)||b.risk-a.risk||a.k-b.k);
 }
 function windowAt(p,t){
  const h=hour(t),base=t-((t+3*H)%D);
@@ -102,9 +140,14 @@ function decide(p,t){
  else if(repeated){mode='S3';msg=a.name+' için daha küçük bir hedef seçelim mi? Bir örnek ve 3 soruyla başlayabiliriz.'}
  else if(a.concern){mode='S2';msg=a.name+' çalışırken kural mı, işlem mi daha zordu? İstersen bir soruyla kontrol edelim.'}
  else if(gap>=72&&!a.good&&a.rate<.85){mode='S1';msg=a.name+' için kısa bir kontrol yapmak ister misin?';why='Son yanıttan bu yana en az 72 saat geçti.'}
+ // Öneri beklemeyi uzatabilir. Giriş, izin ve sıklık sınırlarını kaldıramaz.
+ const z=advice(p,t);
+ if(z&&gap<168){mode=z.mudahale_turu;msg=z.ogrenci_mesaji;why=z.karar_gerekcesi}
+ if(z&&mode==='S0')return out('S0',why,msg,windowAt(p,p.reply+168*H));
  const next=windowAt(p,p.reply+(a.concern?24:!a.good&&a.rate<.85?72:168)*H);
  if(mode==='S0')return out(mode,why,msg,next);
  const limits=[[p.reply+24*H,'Son yanıttan sonra 24 saat bekleniyor.']];
+ if(z)limits.push([p.reply+z.sonraki_kontrol_saat*H,'Koçun önerdiği bekleme süresi dolmadı.']);
  if(last)limits.push([last.t+44*H,'44 saatlik aralık dolmadı.']);
  if(recent.length>=3)limits.push([recent[0].t+7*D,'Yedi günde üç davet sınırı doldu.']);
  if(missed.length>=2){
@@ -127,8 +170,8 @@ function tick(p,t){
 function snapshot(p,t){
  const a=stats(p,t),d=decide(p,t),m=p.mail.at(-1),task=p.task&&t-p.task.t<D?p.task:null;
  const visible=m&&m.t>p.reply&&!p.off&&!p.help&&p.paused<=t&&t-m.t<44*H&&windowAt(p,t)===t&&p.mail.filter(x=>x.t>p.reply).length<3;
- return {now:t,week:monday(t),from:p.from,to:p.to,off:p.off,help:p.help,paused:p.paused,decision:d,
-   inbox:visible?m:null,plan:p.help||p.off||p.paused>t?[]:a.map((x,i)=>({k:x.k,level:x.level,reason:x.reason,job:!x.active?'Yeni haftanın sonuçlarını ekle.':p.choice?.k===x.k?p.choice.job:x.job,date:day(p.reply+(i+1)*D)})),
+ const z=advice(p,t);return {advice:z,localReason:z?'':p.localReason||'',now:t,week:monday(t),from:p.from,to:p.to,off:p.off,help:p.help,paused:p.paused,decision:d,
+   inbox:visible?m:null,plan:p.help||p.off||p.paused>t?[]:a.map((x,i)=>({k:x.k,level:x.level,reason:x.reason,job:!x.active?'Yeni haftanın sonuçlarını ekle.':p.choice?.k===x.k?p.choice.job:z?.k===x.k?z.calisma_plani:x.job,date:day(p.reply+(i+1)*D)})),
    rows:p.rows,probes:p.probes,logs:p.logs.slice(-8),task:task&&!p.help?{id:task.id,k:task.k,l:task.l,q:bank[task.k][task.l][0],hint:task.hint}:null};
 }
 function run(p,t,b,api=null){
@@ -140,6 +183,7 @@ function run(p,t,b,api=null){
   p.from=b.from;p.to=b.to;return done('Saat tercihi kaydedildi.');
  }
  if(['pause','off','resume','help'].includes(op)){
+  p.advice=null;p.localReason='';
   if(op==='resume'){p.off=false;p.help=false;p.paused=0;p.reply=t}
   if(op==='pause')p.paused=t+7*D;
   if(op==='off')p.off=true;
@@ -151,13 +195,13 @@ function run(p,t,b,api=null){
   const jobs=['Önce kuralı kendi sözlerinle yaz. Sonra 3 örnek çöz.','İki işlemi adım adım yeniden hesapla.','Hedefi küçült. Bir örnek incele ve tek soru çöz.'];
   const a=stats(p,t)[0];
   if(!a||!ok(b.index,2)||p.off||p.paused>t)return fail('Önce etkin bir plan aç.');
-  p.choice={k:a.k,job:jobs[b.index]};p.reply=t;
+  p.advice=null;p.localReason='Hedefi sen seçtin.';p.choice={k:a.k,job:jobs[b.index]};p.reply=t;
   return done('Hedefi seçimine göre değiştirdim.');
  }
  if(op==='log'){
   if(!ok(b.k,topics.length-1)||![b.n,b.d,b.y,b.z].every(x=>ok(x,1000))||b.n<1||b.d+b.y+b.z!==b.n||!ok(b.back,11))return fail('Toplam, doğru + yanlış + boş olmalı. 1–1000 soru gir.');
   const week=monday(t-b.back*7*D);
-  p.rows=p.rows.filter(r=>r.week!==week||r.k!==b.k);
+  p.advice=null;p.localReason='';p.rows=p.rows.filter(r=>r.week!==week||r.k!==b.k);
   p.rows.push({week,k:b.k,n:b.n,d:b.d,y:b.y,z:b.z,t});p.rows=p.rows.slice(-156);
   p.reply=t;p.task=null;p.choice=null;return done('Haftalık kayıt güncellendi.');
  }
@@ -176,10 +220,10 @@ function run(p,t,b,api=null){
  p.reply=t;
  if(+value!==key&&!q.hint){q.hint=h1;return {...done('İlk yanıtı gözden geçir. '+source),hintRequest:{topic:topics[q.k],text,h1,h2}}}
  const result=+value===key?(q.hint?'duzeldi':'dogru'):'destek';
- p.probes.push({k:q.k,l:q.l,t,result});p.probes=p.probes.slice(-120);p.task=null;p.choice=null;
+ p.advice=null;p.localReason='';p.probes.push({k:q.k,l:q.l,t,result});p.probes=p.probes.slice(-120);p.task=null;p.choice=null;
  return done(({dogru:'İlk denemede doğru.',duzeldi:'İpucuyla düzeldi.',destek:'Birlikte tekrar edelim. '+h2+' Sonuç '+key+'.'})[result]+' '+source);
 }
-return {H,D,topics,bank,initial,stats,decide,tick,run,snapshot,monday,day};
+return {summary,checkAdvice,H,D,topics,bank,initial,stats,decide,tick,run,snapshot,monday,day};
 }
 
 const a=motor(),$=id=>document.getElementById(id),text=(id,s)=>$(id).textContent=s;
@@ -199,6 +243,12 @@ function draw(x){
  text('online',online?'Provaya dön':'n8n’e bağlan');$('tools').hidden=online;
  text('clock',dt(x.now));if(!old||old.week!==x.week){$('period').replaceChildren();for(let i=0;i<12;i++)$('period').add(new Option(a.monday(x.now-i*7*a.D),i))}
  if(!old||old.from!==x.from||old.to!==x.to){$('from').value=x.from;$('to').value=x.to}
+ const z=x.advice;
+ $('ai').hidden=!x.plan.length;
+ text('aiSource',z?'Koçun önerisi (OpenAI)':'Yerel çalışma planı');
+ text('aiSummary',z?z.performans_degerlendirmesi:x.localReason||(online?'Planı kayıtlarına göre hazırladım.':'Prova sırasında yalnızca kayıtlı kurallar çalışır.'));
+ text('aiWhy',z?'Neden? '+z.karar_gerekcesi:'');
+ text('aiWhen',z?z.oncelikli_konu+' · '+codes[z.mudahale_turu]+' ('+z.mudahale_turu+') · Önerilen kontrol aralığı '+z.sonraki_kontrol_saat+' saat. İzin ve saat kuralları önceliklidir.':'');
  const d=x.decision;text('dTitle',codes[d.mode]+' · '+d.mode);text('why',d.why);
  text('signal',['S0','S4'].includes(d.mode)?d.msg:'');
  text('due',d.next?'Temas için en erken '+dt(d.next)+' · Koç koşulları tekrar kontrol eder.':'');
@@ -218,7 +268,7 @@ async function send(op='view',extra={},poll=false){
  try{
  const b={idCode:id,op,...extra};let x;
  if(online){if(!poll)text('msg','n8n yanıtı bekleniyor…');
- const r=await fetch('http://localhost:5678/webhook/matematik-kocu-v4',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),signal:AbortSignal.timeout(70000)});
+ const r=await fetch('http://localhost:5678/webhook/matematik-kocu-v5',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),signal:AbortSignal.timeout(70000)});
  if(!r.ok)throw Error();x=await r.json();if(op!=='view')await new Promise(resolve=>setTimeout(resolve,1000));if(!x.decision&&!x.error)throw Error()
  }else x=a.run(profile(),now,b);
  if(!poll){text('msg',op==='answer'?'':x.feedback||'');text('feedback',op==='answer'?x.error||x.feedback||'':'')}

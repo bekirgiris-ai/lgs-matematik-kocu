@@ -1,63 +1,65 @@
 # Proaktif LGS Matematik Koçu
 
-**ÖDEV1201 • Proje Geliştirme ve Dokümantasyon • Sürüm 4**
+**ÖDEV1201 • Proje Geliştirme ve Dokümantasyon • V5**
 
-Bir öğrenci geçen hafta üslü ifadelerde 20 sorudan 16’sını, bu hafta 12’sini doğru çözdü. Denklemlerde ise 18 doğrusu var. Koç üslü ifadeleri öne alıyor. Kısa bir soruyla desteğe ihtiyaç olup olmadığını yokluyor. Öğrenciye ne zaman döneceğini ve ne zaman geri çekileceğini de kendisi belirliyor.
+Bir öğrenci geçen hafta üslü ifadelerde 20 sorunun 16’sını, bu hafta 12’sini doğru çözdü. Koç bu düşüşü fark etti. Öğrenciye hangi adımda zorlandığını sormayı önerdi. Son kayıttan sonra 24 saat geçmediği için o anda mesaj göndermedi.
 
-[Proje raporu](Rapor.pdf) · [Kurulum ve kullanım](Kilavuz.pdf) · [n8n akışı](Koc.json) · [Sunum](Sunum.pptx) · [Akademik metin](Makale.docx)
+Bu projede öğrencinin kendi bildirdiği haftalık çalışmaları, isterse çözebileceği kısa sorularla birleştirdim. Öğrenci sayfayı kapattığında n8n her saat başında destek zamanını yeniden değerlendirir.
 
-## İki dakikalık sınıf gösterimi
+[Makale](Makale.docx) · [Sunum ve konuşmacı notları](Sunum.pptx) · [Proje raporu](Rapor.pdf) · [Kurulum ve kullanım](Kilavuz.pdf) · [Ana prompt](ANA_PROMPT.md) · [n8n akışı](Koc.json)
 
-1. **Code → Download ZIP** ile dosyaları indirin, çıkarın ve [Demo.html](Demo.html) dosyasını tarayıcıda açın. Çevrimdışı prova hesap gerektirmez.
-2. **Örnek hafta yükle** ile iki haftayı karşılaştırın. Üslü ifadelerdeki 20 puanlık düşüşü ve ertesi günün hedefini gösterin.
-3. **+24 saat** ile doğrudan daveti görün. **+48 saat** ile ikinci davete, **+4 gün** ile sessiz geri çekilmeden sonra kalan sinyale bakın. Karar geçmişini açın.
-4. **Örnek hafta yükle** ile provayı yeniden başlatın. **Soru getir** düğmesine basın. Önce 10, ardından 32 yazın. İpucuyla düzeltilen yanıt hedefi değiştirir. Haftalık 12/20 sabit kalır.
-5. **7 gün ara** ve **+24 saat** ile davetin bastırıldığını gösterin. Tekrar başlamak için **Devam et** düğmesine basın.
+## Ana prompt nerede?
 
-## Akış neden proaktif?
+[Akışta](Koc.json) **Proaktif Matematik Koçu – Karar Ajanı** düğümünü açın. **Parameters → Options → System Message** alanında [ana talimatın tamamını](ANA_PROMPT.md) görebilirsiniz. İlk yanlışta iki hazır ipucundan birini seçtiren ikinci talimat **İpucu türü** düğümündedir.
+
+> Her fırsatta mesaj göndermek zorunda değilsin.
+
+V5’te OpenAI, izin verilen konular arasından öncelikli konuyu seçer. Öğrencinin çalışmasını yorumlar, gerekçesini açıklar, çalışma planı ve mesaj hazırlar. Kontrol aralığı olarak 24, 48 veya 72 saat önerebilir. Kod seçenekleri ve çıktının biçimini kontrol eder. Geçersiz yanıtta yerel planı kullanır. Öğrencinin tercihleri ve saat sınırları, modelin önerisinden önce gelir.
+
+## İki dakikalık çevrimdışı gösterim
+
+1. **Code → Download ZIP** ile indirin. Arşivi çıkarın ve [Demo.html](Demo.html) dosyasını tarayıcıda açın. D01–D05 ayrı deneme profilleridir.
+2. **Örnek hafta yükle** ile [örnek girdileri](Profil.csv) görüntüleyin. Bu işlem sayfadaki önceki çevrimdışı denemeleri siler.
+3. **+24 saat**, **+48 saat** ve **+4 gün** düğmelerine sırayla basın. İlk daveti, ikinci daveti ve geri çekilmeyi karar geçmişinden izleyin.
+4. Yeniden **Örnek hafta yükle** seçin. **Soru getir** ile 2³ × 2² sorusuna önce 10, ardından 32 yazın. “İpucuyla düzeldi” kaydı oluşur. Haftalık sonuç 12/20 kalır.
+5. **Hedefi küçült**, **7 gün ara** ve **Devam et** seçeneklerini deneyin.
+
+Çevrimdışı prova yerel kuralları kullanır. Modeli çağırmaz, e-posta göndermez. Sayfayı yenileyince prova verileri silinir.
+
+## Canlı n8n kurulumu
+
+- Yerel n8n 2.42.6 ile sınadım. Yeni bir akışa **Import from File** ile [Koc.json](Koc.json) dosyasını alın. Yayımlamadan önce [kılavuzun](Kilavuz.pdf) ikinci sayfasındaki bağlantıları kontrol edin.
+- Modeli kullanmak için **OpenAI sohbet modeli** ve **İpucu türü** düğümlerinde n8n üzerinden kendi OpenAI bağlantınızı seçin. API kullanımı ücret doğurabilir. Bağlantı olmadan yerel kurallar ve hazır ipucu çalışır. Math.js yalnızca soru bankasındaki sabit işlemi alır.
+- **Publish** ile yayımlayın. Yerel adres `http://localhost:5678/webhook/matematik-kocu-v5` olmalı. Günlükte **n8n’e bağlan** seçeneğine basın. Prova verileri aktarılmaz. Kullanılmamış bir kodla konuları ve haftaları ayrı kaydedin.
+- D01 için e-posta isteğe bağlıdır. Paylaşım kopyasında gönderim kapalıdır. **Öğrenciye Gmail daveti** düğümüne kendi Gmail bağlantınızı ve yalnızca izinli sabit test adresini girin. Düğümü etkinleştirin. **Gelen kutusu kaydı** içinde `const enabled=false` değerini `const enabled=true` yaparak tekrar yayımlayın. Kişisel ayarları depoya yüklemeyin.
+- İlk çalışma kaydı olmadan e-posta gitmez. D02–D05 için e-posta yolu kapalıdır. Öğrenci yanıtlarını panelden verir. Başka etkin koçların gönderimleri bu akışın sınırlarına dâhil değildir.
+
+## Bir davet nasıl oluşuyor?
 
 ```mermaid
 flowchart TD
- A[Haftalık bildirim] --> B[Konu ve hafta bazında geçmiş]
- B --> C[Öncelik ve günlere dağıtılmış hedefler]
- C --> D[İsteğe bağlı kısa kontrol]
- D --> E[Math.js ve yerel anahtar]
- E --> F[İpucu ve ikinci deneme]
- F --> B
- G[Saatlik n8n taraması] --> H[Güncel plan, izinler ve temas geçmişi]
- B --> H
- H --> I{Uygun destek}
- I --> J[S0 pasif destek]
- I --> K[S1-S3 panel daveti]
- I --> L[Sessizlik veya S4 insan desteği]
- K --> M[Yanıt, tercih veya yanıtsızlık]
- M --> H
+ A[Haftalık sonuç veya biten kısa soru] --> B[Giriş ve konu denetimi]
+ B --> C[Uygun konu varsa karar ajanı]
+ C --> D{Öneri geçerli mi?}
+ D -->|Evet| E[Önerilen çalışma planı]
+ D -->|Hayır| F[Yerel çalışma planı]
+ E --> G[Öğrenci günlüğü ve kayıtlar]
+ F --> G
+ G --> H[Saatlik kontrol]
+ H --> I{Destek zamanı uygun mu?}
+ I -->|Hayır| J[Bekleme veya yalnız panelde bilgi]
+ I -->|Evet| K[Panel daveti]
+ K --> L[İzinli D01 için Gmail]
+ K --> M[Öğrencinin seçimi]
+ M --> G
 ```
 
-- **Sinyal** panelde görünür, yanıt beklemez. **Eylem** panelin gelen kutusuna bir davet bırakır. Öğrenci kural, işlem veya daha küçük hedef seçebilir. **Geri çekilme** daveti tamamen durdurabilir.
-- Varsayılan temas aralığı İstanbul saatiyle 17.00–20.00. En az 44 saat ara, kayan yedi günde üç davet ve iki yanıtsız davetten sonra dört günlük bekleme uygulanır. Sonra öğrenci dönene kadar yalnızca sinyal kalır. Bunlar pilot ayarlarıdır.
-- Saatlik dal öğrenci paneli kapalıyken de karar verir. Davet açık panelde yenilenir veya geçerli olduğu sürece sonraki açılışta görünür. D01 için S1–S3 davetleri ayrıca Gmail üzerinden iletilebilir. S0, S4, bekleme, elle prova ve diğer kodlar bu kanalı kullanmaz.
-- Haftalık toplamlar ve tanı soruları ayrı saklanır. Altı konu ve üç düzeyde 18 sabit soru vardır. Tek sorudan ustalık sonucu çıkarılmaz.
+S0 bilgi verir. S1 güncel çalışma kaydını isteyebilir. S2 zorlanılan adımı sorar. S3 daha küçük bir hedef önerir. S4 öğrencinin insan desteği talebine bağlıdır ve soruları durdurur. Öğretmene otomatik mesaj gitmez.
 
-## Kurulum ve sınırlar
+İstanbul saatiyle varsayılan davet saatleri 17.00, 18.00 ve 19.00’dur. En az 44 saat ara, son yedi günde üç davet sınırı ve iki yanıtsız davetten sonra dört günlük bekleme vardır. Sonrasında öğrenci geri dönene kadar yalnızca sinyal kalır. Bilgisayar ve n8n açık olmalıdır.
 
-Yalnızca yerel ve kurgusal bir gösterim içindir. **D01–D05 kimlik doğrulama sağlamaz.** Gerçek öğrenci bilgisi girmeyin ve webhook’u internete açmayın.
+## Doğrulama ve sınırlar
 
-1. n8n’e [Koc.json](Koc.json) dosyasını aktarın. Sınıf provası dalı zaman akışını belleğe yazmadan gösterir.
-2. İsteğe bağlı olarak **İpucu türü** düğümünde OpenAI hesabı seçin. Model yalnızca iki hazır ipucundan birini seçer. Erişim yoksa yerel ipucu kullanılır. Math.js yalnızca soru bankasındaki sabit işlemi alır.
-3. Saatlik takip için akışı yerel n8n’de yayımlayın. Panelde **n8n’e bağlan** seçeneğini kullanın. Varsayılan adres http://localhost:5678/webhook/matematik-kocu-v4 olur. Prova kayıtları çevrimiçi moda taşınmaz.
-4. n8n’in ortak iş akışı belleği küçük ve sıralı denemeler içindir. Hızlı eşzamanlı istekler kayıt çakışmasına yol açabilir. Çok kullanıcılı pilot için işlemsel veritabanı ve yetkilendirme gerekir. [Profil.csv](Profil.csv) örnek girdidir. Otomatik içe aktarılmaz.
+[163 yerel kontrol](Testler.txt) için Node.js ile proje klasöründe `node test.cjs` çalıştırın. [Test kodu](test.cjs) sonucu yeniden yazar. [Canlı deneme kaydında](Canli_Testler.md) gerçek model yanıtı, temiz kurulum, hızlandırılmış zamanlayıcı ve Gmail bağlantı sınamasını ayrı ayrı anlattım.
 
-## E-posta kanalı
-
-Paylaşım kopyasında gönderim kapalıdır. İzinli bir test adresi ve kendi hesabınızı **Öğrenciye Gmail daveti** düğümüne girip düğümü etkinleştirin. **Gelen kutusu kaydı** içinde `const enabled=false` değerini `const enabled=true` yapın. Değişiklikleri yayımlayın. Adresi veya hesap bilgilerini herkese açık kopyaya aktarmayın.
-
-D01 için ilk çalışma kaydı gerekir. Panelde ara verme ve takibi kapatma seçenekleri bulunur. Yanıtlar panelden alınır. Gmail onayı gelmezse aynı davet otomatik olarak tekrar gönderilmez. Bu akış başka koçların davetlerini saymaz. Birden fazla akış aynı adrese yazıyorsa toplam ileti sayısı artabilir.
-
-## Doğrulama
-
-Canlı n8n denemesinde Math.js işlemi doğruladı ve OpenAI ipucunu seçti. Gmail ayrı bir bağlantı testinde iletiyi gönderildi olarak işaretledi. Zamanlayıcı, gerçek e-posta göndermeyen hızlandırılmış bir kopyada sınandı.
-
-- [Yerel testler](test.cjs) için Node.js ile proje klasöründe `node test.cjs` çalıştırın. 137 kontrolün [sonuçları](Testler.txt) yeniden yazılır.
-- [Canlı ve yalıtılmış n8n denemeleri](Canli_Testler.md) iş akışı, API, zamanlayıcı ve gözlenen sınırları açıklar. Önceki araştırma testleri bu sayıya katılmamıştır.
-- [Kurulum kılavuzu](Kilavuz.pdf) örnek oturumu, teknik ayrıntıları ve sorun gidermeyi içerir.
+Bu bir ders uygulamasıdır. Deneme kodları kimlik doğrulaması sağlamaz. Gerçek öğrenci verisi girmeyin, yerel giriş adresini internete açmayın. Aynı profili iki sekmeden eşzamanlı değiştirmeyin. Uygulamanın öğrenmeye etkisini henüz ölçmedim.
