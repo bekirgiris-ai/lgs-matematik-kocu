@@ -1,233 +1,244 @@
-<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LGS • Matematik Koçu</title>
-<style>body{background:#eef4f6;color:#16304a;font:17px/1.55 system-ui;margin:5vh auto;padding:0 16px;max-width:740px}main{background:white;border-top:6px solid #007970;border-radius:16px;padding:5%;box-shadow:0 8px 44px #15345110}small{color:#00746d;font-weight:700;letter-spacing:1px}h1{font-size:30px;margin:8px 0}button,input,select{box-sizing:border-box;font:inherit;border-radius:8px;border:1px solid #91a7b2;padding:9px;margin:6px 4px 6px 0;max-width:100%}button{background:#075e62;color:white;padding:10px 20px;cursor:pointer}aside{padding:16px;background:#ebf7f4;border-left:4px solid teal;margin:16px 0}footer{font-size:14px;color:#4d6374;margin:16px}pre{font-size:15px;overflow:auto}</style>
-<main><small>LGS MATEMATİK &nbsp; / &nbsp; ÇEVRİMDIŞI DENEME</small><h1>Matematik Koçu</h1><section aria-live="polite" id="panel"></section></main><footer>Bu örnekte ipuçları yerel kurallarla seçilir. Veriler yalnız bu sekmede tutulur ve sayfa yenilendiğinde silinir.</footer>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çalışma günlüğüm | LGS Matematik Koçu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#173645;font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main,header>div{max-width:1150px;margin:auto;padding:22px}header{background:#123448;color:white}h1,h2,p,h3{margin:0 0 10px}h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.6px}h2{font-size:21px}h3{font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px}section,details{border-radius:16px;background:white;border:1px solid #dde4df;padding:21px;margin-bottom:18px}summary{cursor:pointer;font-weight:bold}
+.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:grid;gap:5px;font-size:14px;font-weight:600;flex:1}select,input,button{max-width:100%;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #aabdbc;background:white;color:#183d4d}input{width:100%;min-width:64px}button{cursor:pointer;font-size:15px;font-weight:600;background:#07685d;color:white;border:1px solid transparent}button.alt{color:#07574d;background:#e4f3ef}button:hover{filter:brightness(.92)}button:disabled{opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2a929}
+small,.muted{font-size:14px;color:#486272}header small{color:#b7ded3}.item{padding:12px 0;border-top:1px solid #e0e7e5}.item b{color:#006b60}#msg{padding:12px;background:#fff2ce;border-radius:8px;margin-bottom:14px}#msg:empty,[hidden]{display:none!important}
+#invite{background:#ffefc3;border:1px solid #e4b85a}#ribbon{padding:14px 0}#decision{border-left:5px solid #087568}#question{font-weight:bold;font-size:19px}.sp{margin-top:12px}#logs{font-size:14px}#tasks .item:first-child b{font-size:18px}#demo{color:#8e4d12;background:#fff5de}#clock{color:#07574d}#online{background:#fed38a;color:#103148}header select{font-size:16px}#feedback{color:#91500c;font-weight:600;margin:10px 0}
+@media(max-width:820px){.grid{display:block}main,header>div{padding:14px}section{padding:15px}label{min-width:76px}.row{gap:6px}}
+</style>
+<header><div class="row" style="align-items:center;justify-content:space-between"><div><small>LGS MATEMATİK KOÇU</small><h1>Çalışma günlüğüm</h1></div><div class="row"><select aria-label="Öğrenci kodu" id="idCode"><option>D01</option><option>D02</option><option>D03</option><option>D04</option><option>D05</option></select><button id="online">n8n’e bağlan</button></div></div></header>
+<main><div id="mode"></div>
+<div class="row" id="ribbon"><strong id="clock"></strong><div class="row" id="tools"><button id="demo">Örnek hafta yükle</button><button data-step="24" class="alt">+24 saat</button><button data-step="48" class="alt">+48 saat</button><button data-step="96" class="alt">+4 gün</button><button class="alt" id="reset">Sıfırla</button></div></div>
+<div id="msg" role="status"></div><section id="invite" hidden aria-live="polite"><h2 id="invTitle"></h2><p id="invText"></p><div class="row"><button id="action">Birlikte bakalım</button><button data-op="pause" class="alt">7 gün ara ver</button></div></section>
+<div class="grid"><div>
+<section><h2>Bu hafta ne çalıştın?</h2><p class="muted">Her konu için haftalık toplamı ayrı kaydet. Aynı konu ve haftaya yeniden giriş önceki toplamı düzeltir.</p>
+<form id="entry"><div class="row"><label>Hafta<select id="period"></select></label><label>Konu<select id="topic"></select></label></div><div class="row sp">
+<label>Toplam<input id="n" value="20" type="number" min="1" max="1000" required></label><label>Doğru<input id="d" value="12" type="number" min="0" required></label><label>Yanlış<input id="y" value="6" type="number" min="0" required></label><label>Boş<input id="z" value="2" type="number" min="0" required></label></div>
+<button class="sp">Haftayı kaydet</button></form></section>
+<section><h2>Çalışma geçmişim</h2><div id="history"></div><h3 class="sp">Koçla çözdüğüm sorular</h3><div id="probes"></div></section>
+<details open><summary>Takip tercihleri</summary><p class="sp muted">İstanbul saatiyle davet alabileceğim aralık. Bitiş saati hariçtir.</p>
+<form class="row" id="prefs"><label>Başlangıç<input id="from" type="number" required min="0" max="23"></label><label>Bitiş<input id="to" type="number" required min="1" max="24"></label><button>Uygula</button></form>
+<div class="row sp"><button data-op="pause" class="alt">7 gün ara</button><button data-op="off" class="alt">Takibi kapat</button><button data-op="resume">Devam et</button><button data-op="help" class="alt">Öğretmen desteği istiyorum</button></div><small>Destek seçimi soruları durdurur. Öğretmene mesaj gönderilmez.</small></details>
+</div><div>
+<section id="decision"><h2 id="dTitle"></h2><p id="why"></p><div id="signal"></div><small id="due"></small></section>
+<section><h2>Çalışma planım</h2><div id="tasks"></div><div id="adapt" hidden><p class="muted sp">Planı birlikte değiştirelim</p><div class="row"><button data-choice="0" class="alt">Kural zor</button><button data-choice="1" class="alt">İşlem zor</button><button data-choice="2" class="alt">Hedefi küçült</button></div></div></section>
+<section id="practice"><h2>Kısa kontrol</h2><p class="muted">Öncelikli konudan tek soru. Sonuç haftalık toplama eklenmez.</p>
+<button data-op="ask" id="ask">Soru getir</button><div id="feedback" role="status"></div><form id="answer" hidden><p id="question"></p><p id="hint"></p><div class="row"><label>Tam sayı yanıtın<input id="value" inputmode="numeric" required autocomplete="off"></label><button>Kontrol et</button></div></form></section>
+<details open><summary>Koç ne zaman ne yaptı?</summary><div id="logs" class="sp"></div></details>
+</div></div><small>ÖDEV1201 / V3 · Yalnızca kurgusal deneme kodları kullan. Bu panel kişisel bilgi istemez.</small></main>
 <script>
-const qs=[
-  {
-    "id": "K2",
-    "label": "Eksik kitap sayısı",
-    "key": [
-      14
-    ],
-    "hints": [
-      "Önce üç günün toplamını bul.",
-      "Üç günlük toplamı buldun mu? 50 ile bu toplamın farkını al.",
-      "Bulduğun sayıyı üç günün toplamına ekle. 50 oluyor mu?"
-    ],
-    "solution": "9 + 15 + 12 = 36. Hedefe ulaşmak için 50 − 36 = 14 kitap gerekir.",
-    "html": "<p><strong>Kolay · Kütüphane hedefi</strong></p><pre>Pzt  ███       9\nSal  █████    15\nÇar  ████     12\nHer █ = 3 kitap</pre><p>Grafik üç gündeki ödünç kitap sayılarını gösteriyor. Dört günlük hedef 50 kitap. Perşembe günü en az kaç kitap ödünç verilirse hedefe ulaşılır? İşlemlerini kâğıtta kontrol et.</p>",
-    "level": "Kolay"
-  },
-  {
-    "id": "O2",
-    "label": "Eşitlik km, ucuz servis (A/B), fark TL",
-    "key": [
-      8,
-      "A",
-      9
-    ],
-    "hints": [
-      "İki servis için sabit ücret ve kilometre ücretini ayrı yaz.",
-      "48 + 6x ile 24 + 9x ifadelerini eşitle. Ardından x yerine 11 yaz.",
-      "Eşitlikte iki ücreti, 11 km için de farkın yönünü kontrol et."
-    ],
-    "solution": "48 + 6x = 24 + 9x olduğunda x = 8. 11 km’de A 114 TL, B 123 TL. A 9 TL ucuz.",
-    "html": "<p><strong>Orta · Servis ücretleri</strong></p><p>A servisi açılışta 48 TL, kilometre başına 6 TL alıyor. B servisi açılışta 24 TL, kilometre başına 9 TL alıyor. Ücretler kaç kilometrede eşitlenir? 11 km için hangi servis kaç TL daha ucuzdur? Denklemini kur ve değerleri yerine yazarak kontrol et.</p>",
-    "level": "Orta"
-  },
-  {
-    "id": "Z2",
-    "label": "İlk dakika, A ve B miktarı, önceki dakikada B eksi A",
-    "key": [
-      12,
-      96,
-      120,
-      12
-    ],
-    "hints": [
-      "A azalırken B artıyor. Her depo için zamana bağlı bir ifade yaz.",
-      "(60 + 5t) − (180 − 7t) ≥ 24 koşulunu çöz.",
-      "Bulduğun dakika ve bir önceki dakika için B − A farklarını karşılaştır."
-    ],
-    "solution": "12t − 120 ≥ 24, yani t ≥ 12. 12. dakikada A 96, B 120 litre. 11. dakikada 115 − 103 = 12 litre.",
-    "html": "<p><strong>Zor · Su depoları</strong></p><p>A deposunda 180 L su var ve dakikada 7 L boşalıyor. B deposunda 60 L su var ve dakikada 5 L doluyor. İki süreç aynı anda başlıyor. B’deki suyun A’dakinden en az 24 L fazla olduğu ilk tam dakika kaçtır? O dakikadaki miktarlarla ve bir dakika öncesiyle kontrol et.</p>",
-    "level": "Zor"
-  },
-  {
-    "id": "K3",
-    "level": "Kolay",
-    "html": "<p><strong>Kolay · Fidan kampanyası</strong></p><p>Bir okul 120 fidan dikmeyi hedefliyor. Üç sınıf sırasıyla 28, 34 ve 19 fidan dikti. Hedef için daha kaç fidan gerekiyor?</p>",
-    "label": "Eksik fidan sayısı",
-    "key": [
-      39
-    ],
-    "hints": [
-      "Üç sınıfın diktiği fidanları topla.",
-      "120 ile dikilen fidan sayısının farkını bul.",
-      "Sonucu dikilenlere ekleyince 120 oluyor mu?"
-    ],
-    "solution": "28 + 34 + 19 = 81. Hedefe ulaşmak için 120 − 81 = 39 fidan gerekir."
-  },
-  {
-    "id": "K4",
-    "level": "Kolay",
-    "html": "<p><strong>Kolay · Okuma saati</strong></p><p>Bir öğrenci 180 sayfalık kitabın pazartesi dörtte birini, salı 38 sayfasını okudu. Geriye kaç sayfa kaldı?</p>",
-    "label": "Kalan sayfa sayısı",
-    "key": [
-      97
-    ],
-    "hints": [
-      "Kitabın dörtte birini bul.",
-      "İki günün toplamını 180’den çıkar.",
-      "Kalanı iki günde okunan sayfalara ekle."
-    ],
-    "solution": "180 ÷ 4 = 45. İki günde 45 + 38 = 83 sayfa okundu. Kalan 180 − 83 = 97 sayfadır."
-  },
-  {
-    "id": "O3",
-    "level": "Orta",
-    "html": "<p><strong>Orta · Baskı maliyeti</strong></p><p>A firması 90 TL hazırlık ücreti ve her afiş için 4 TL, B firması yalnızca afiş başına 7 TL alıyor. Kaç afişte ücretler eşit olur? 24 afiş için hangi firma kaç TL daha ucuzdur?</p>",
-    "label": "Eşitlikte afiş sayısı, ucuz firma (A/B), fark TL",
-    "key": [
-      30,
-      "B",
-      18
-    ],
-    "hints": [
-      "Her firmanın toplamını afiş sayısına bağlı yaz.",
-      "90 + 4x = 7x denklemini çöz. Sonra her tarifede 24 afişi hesapla.",
-      "Eşitlikte toplamları ve 24 afişte farkın yönünü doğrula."
-    ],
-    "solution": "90 + 4x = 7x için x = 30. 24 afişte A 186 TL, B 168 TL tutar. B 18 TL ucuzdur."
-  },
-  {
-    "id": "O4",
-    "level": "Orta",
-    "html": "<p><strong>Orta · Bisiklet kiralama</strong></p><p>A istasyonu 40 TL sabit ücret ve saat başına 15 TL alıyor. B istasyonu 10 TL sabit ücret ve saat başına 21 TL alıyor. Kaç saatte maliyet eşitlenir? 8 saat için hangi istasyon kaç TL daha ucuzdur?</p>",
-    "label": "Eşitlik saati, ucuz istasyon (A/B), fark TL",
-    "key": [
-      5,
-      "A",
-      18
-    ],
-    "hints": [
-      "İki maliyeti aynı saat değişkeniyle ifade et.",
-      "40 + 15x ile 10 + 21x ifadelerini eşitle. İki maliyeti 8 saat için hesapla.",
-      "Eşitlikte maliyetleri ve 8 saatteki farkı kontrol et."
-    ],
-    "solution": "40 + 15x = 10 + 21x için x = 5. 8 saatte A 160 TL, B 178 TL tutar. A 18 TL ucuzdur."
-  },
-  {
-    "id": "Z3",
-    "level": "Zor",
-    "html": "<p><strong>Zor · Bilet bütçesi</strong></p><p>Bir kulübün 460 TL bütçesi var. Ulaşım 75 TL, her bilet 32 TL. En fazla kaç bilet alınır? Kaç TL kalır? Bir bilet daha almak için kaç TL eksik olur?</p>",
-    "label": "Bilet sayısı, kalan TL, eksik TL",
-    "key": [
-      12,
-      1,
-      31
-    ],
-    "hints": [
-      "Ulaşım ücretini yalnızca bir kez ekle.",
-      "75 + 32x ≤ 460 koşulunu sağlayan en büyük tam sayıyı bul.",
-      "Bir bilet daha eklersen bütçeyi ne kadar aşıyorsun?"
-    ],
-    "solution": "75 + 32 × 12 = 459. 12 bilet alınır ve 1 TL kalır. 13 bilet için gereken 491 TL bütçeyi 31 TL aşar."
-  },
-  {
-    "id": "Z4",
-    "level": "Zor",
-    "html": "<p><strong>Zor · İki takımın puanı</strong></p><p>A takımının 92, B takımının 20 puanı var. Her turda A 3, B 10 puan kazanıyor. B ilk kez hangi turun sonunda A’dan en az 12 puan önde olur? O turdaki puanları ve önceki turda B’nin kaç puan önde olduğunu bul.</p>",
-    "label": "Tur, A puanı, B puanı, önceki turda B eksi A",
-    "key": [
-      12,
-      128,
-      140,
-      5
-    ],
-    "hints": [
-      "Her takımın toplam puanını tur sayısına bağlı yaz.",
-      "20 + 10t − (92 + 3t) ≥ 12 koşulunu çöz.",
-      "Bulduğun turla bir önceki turun farklarını karşılaştır."
-    ],
-    "solution": "7t − 72 ≥ 12 için t ≥ 12. 12. turda A 128, B 140 puandadır. 11. turda fark 130 − 125 = 5 puandır."
-  }
+// ÖDEV1201 • Sürüm 3. Aynı kararlar n8n, çevrimdışı arayüz ve testlerde çalışır.
+function motor(){
+const H=3600000,D=24*H;
+const topics=['Üslü ifadeler','Denklemler','Eşitsizlikler','Kareköklü ifadeler','Olasılık','Yüzdeler'];
+// Soru metni, kapalı işlem, yerel anahtar, iki ayrı ipucu. Öğrenci ifadesi çalıştırılmaz.
+const bank=[
+[['2³ × 2² kaçtır?','2^(3+2)',32,'Tabanlar aynı. Üsleri topla.','2 üzeri 5 için 2’yi beş kez çarp.'],
+['3⁶ ÷ 3³ kaçtır?','3^(6-3)',27,'Bölmede üsleri çıkar.','3 üzeri 3 değerini hesapla.'],
+['(2³)² ÷ 2⁴ kaçtır?','2^(3*2-4)',4,'Önce kuvvetin kuvvetini al.','Üsteki işlem 3 × 2 − 4 olur.']],
+[['3x + 4 = 19 ise x kaçtır?','(19-4)/3',5,'Her iki taraftan 4 çıkar.','Kalan 15’i 3’e böl.'],
+['5x − 7 = 2x + 14 ise x kaçtır?','(14+7)/(5-2)',7,'Değişkenleri bir tarafta topla.','3x = 21 eşitliğini çöz.'],
+['Bir taksi 36 TL açılış ve km başına 12 TL alıyor. Diğeri 12 TL açılış ve km başına 16 TL alıyor. Kaç km sonra fiyatlar eşitlenir?','(36-12)/(16-12)',6,'İki ücret ifadesini eşitle.','Açılış farkını kilometre başına farka böl.']],
+[['x + 3 > 10 koşulunu sağlayan en küçük tam sayı kaçtır?','10-3+1',8,'İki taraftan da 3 çıkar.','7 eşitlik verir. Bir sonraki tam sayıyı seç.'],
+['2x + 3 < 18 koşulunu sağlayan en büyük tam sayı kaçtır?','floor((18-3)/2)',7,'Önce 3 çıkar, sonra 2’ye böl.','7,5 değerinin hemen altındaki tam sayıyı bul.'],
+['A takımı 20, B takımı 50 puanda. A her tur 9, B ise 4 puan alıyor. A ilk kez kaçıncı turda öne geçer?','(50-20)/(9-4)+1',7,'A her tur kaç puan yaklaşıyor?','Eşit oldukları turdan bir tur ilerle.']],
+[['√81 kaçtır?','sqrt(81)',9,'Hangi sayının karesi 81 eder?','8² ile 10² arasındaki tam kareyi düşün.'],
+['√50 ÷ √2 kaçtır?','sqrt(50/2)',5,'Köklerin içini böl.','25’in karekökünü bul.'],
+['√12 × √27 + √49 kaçtır?','sqrt(12*27)+sqrt(49)',25,'Önce köklerin çarpımını bul.','324 ve 49’un kareköklerini topla.']],
+[['5 kırmızı ve 3 mavi top arasından rastgele seçilen bir topun mavi olma olasılığı kaçta kaçtır? Payda 8 ise payı yaz.','3',3,'Mavi topları say.','İstenen durum sayısı kesrin payıdır.'],
+['12 karttan 3’ü yıldızlı. Bir kart rastgele çekiliyor. Yıldız gelme olasılığı yüzde kaçtır?','100*3/12',25,'Yıldızlı kartları tüm kartlara oranla.','Kesri 100 ile çarp.'],
+['Torbadaki 6 sarı, 4 yeşil topa kaç yeşil top eklenirse rastgele bir topun yeşil olma olasılığı %60 olur?','(0.6*10-4)/0.4',5,'Eklenen sayı hem payı hem paydayı artırır.','4 + x = 0,6 × (10 + x) eşitliğini çöz.']],
+[['80’in %25’i kaçtır?','80/4',20,'Yüzde 25 dörtte birdir.','80’i 4’e böl.'],
+['200 TL’lik ürün %15 indirimle kaç TL olur?','200*85/100',170,'İndirimden sonra yüzde kaçı ödenir?','200’ü 0,85 ile çarp.'],
+['Önce %20 zam, sonra %25 indirim gören ürün 180 TL. İlk fiyat kaç TL?','180/(1.2*0.75)',200,'Değişim katsayılarını çarp.','180’i 1,2 × 0,75 değerine böl.']]
 ];
-function select(g,p,now) {
-  const id=String(g.Kod || '');
-  if (!/^D0[1-5]$/.test(id)) throw Error('Geçersiz demo kodu');
-  // Sadece boş sorgu yeni profil açabilir. Hata varsa eski alanlara güvenme.
-  const empty=Object.keys(p).length===0;
-  const time=Date.parse(p.tarih);
-  const valid=!('error' in p) && p.anahtar===id && /^[123]$/.test(String(p.duzey))
-    && typeof p.tarih==='string' && Number.isFinite(time) && time<=now
-    && new Date(time).toISOString()===p.tarih;
-  const levels=['Kolay','Orta','Zor'];
-  const level=g.Düzey==='Otomatik' ? (valid ? Number(p.duzey) : 1) : levels.indexOf(g.Düzey)+1;
-  if (!level) throw Error('Geçersiz düzey');
-  // Aynı düzeyde son geçerli sorudan devam et. Düzey değişince ilk soruyu aç.
-  const pool=qs.filter(item=>item.level===levels[level-1]);
-  const index=valid ? pool.findIndex(item=>item.id===p.soru) : -1;
-  const q=pool[(index+1)%pool.length];
-  let signal='İlk çalışma. Sonucu yazmadan önce yöntemini düşün.';
-  if(valid) signal=now-time>=72*3600000
-    ? 'Son çalışmanın üzerinden en az üç gün geçti. Bugün tek bir soruyla başlayabilirsin.'
-    : 'Son önerilen düzey '+p.duzey+'/3.';
-  else if(!empty) signal='Profil okunamadı. Bu oturumda kayıt değişmeyecek.';
-  return {id,level,q,signal,save:empty||valid};
+const hour=t=>new Date(t+3*H).getUTCHours();
+const day=t=>new Date(t+3*H).toISOString().slice(0,10);
+const monday=t=>day(t-((new Date(t+3*H).getUTCDay()+6)%7)*D);
+const initial=t=>({start:t,from:17,to:20,paused:0,off:false,help:false,rows:[],probes:[],mail:[],logs:[],reply:t,task:null});
+const ok=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
+function stats(p,t){
+ return topics.map((name,k)=>{
+  // Her pazartesi ve konu için tek toplam. Tekrar giriş aynı haftayı düzeltir.
+  const rows=p.rows.filter(r=>r.k===k).sort((a,b)=>b.week.localeCompare(a.week));
+  if(!rows.length)return null;
+  const r=rows[0],rate=r.d/r.n,prev=rows[1],delta=prev?rate-prev.d/prev.n:0;
+  const probes=p.probes.filter(x=>x.k===k&&x.t>=r.t), last=probes.at(-1);
+  const weak=rate<.65&&r.n>=10, drop=delta<=-.15+1e-9&&prev?.n>=10&&r.n>=10;
+  // Dış çalışma ve tanı sorularının paydaları ayrıdır.
+  const trouble=last?.result==='destek',fixed=last?.result==='duzeldi',good=last?.result==='dogru';
+  const risk=(1-rate)*100+(drop?15:0)+(trouble?25:fixed?8:good?-12:0);
+  let level=rate<.65?0:rate<.85?1:2;
+  if(last)level=Math.max(0,Math.min(2,last.l+(good?1:trouble?-1:0)));
+  const active=r.week>=monday(t-7*D);
+  const concern=active&&(trouble||fixed||((weak||drop)&&!good));
+  const reason=name+' için '+r.n+' soruda '+r.d+' doğru (%'+Math.round(rate*100)+'). '+(drop?'Önceki kayda göre düşüş var. ':'')+(trouble?'İpucundan sonra da zorlandın.':fixed?'İpucuyla düzelttin.':good?'İlk denemede doğru yanıtladın.':r.n<10?'Örnek az.':'');
+  const job=trouble?'Bir çözümlü örneği incele. Ardından 3 temel soru çöz.':fixed?'İpucu olmadan benzer 3 soru dene.':concern?'İki yanlışını incele ve 5 soru çöz.':r.n<10?'Dağılımı görmek için 3 soru daha kaydet.':'Sonraki çalışmanda 5 karma soru çöz.';
+  return {name,k,r,rate,delta,level,risk,concern,reason,job,last,drop,prev,good,active};
+ }).filter(Boolean).sort((a,b)=>Number(b.active)-Number(a.active)||Number(b.concern)-Number(a.concern)||b.risk-a.risk||a.k-b.k);
+}
+function windowAt(p,t){
+ const h=hour(t),base=t-((t+3*H)%D);
+ return h<p.from?base+p.from*H:h>=p.to?base+D+p.from*H:t;
+}
+function decide(p,t){
+ const all=stats(p,t),a=all[0],last=p.mail.at(-1),recent=p.mail.filter(m=>t-m.t<7*D);
+ const missed=p.mail.filter(m=>m.t>p.reply);
+ const gap=(t-p.reply)/H;
+ const out=(mode,why,msg='',next=null)=>({mode,why,msg,next,k:a?.k??null});
+ const silence=(why,next)=>out('Bekle',why,'',next?windowAt(p,next):null);
+ if(p.help)return out('S4','Öğrenci insan desteği istedi.','Çalışmayı durdurdum. Bir öğretmeninle görüşebilirsin. Hazır olduğunda takibe dönebilirsin.');
+ if(p.off)return silence('Takip kapalı.');
+ if(p.paused>t)return silence('Öğrenci ara istedi.',p.paused);
+ if(!a)return out('S0','İlk kayıt bekleniyor.','İstersen ilk haftanın konu dağılımını ekleyebilirsin.');
+ if(p.task&&t-p.task.t<24*H)return silence('Açık bir soru var.',p.task.t+D);
+ const lastTwo=p.probes.filter(q=>q.k===a.k&&q.t>=a.r.t).slice(-2);
+ const repeated=a.active&&lastTwo.length===2&&lastTwo.every(q=>q.result==='destek');
+ let mode='S0',msg='Çalışma özetin hazır. Dilersen bir soru deneyebilirsin.',why=a.reason;
+ if(gap>=168||!a.active){mode='S1';msg='Bu haftanın konu dağılımını eklemek ister misin?';why='Güncel çalışma bilgisi bekleniyor.'}
+ else if(repeated){mode='S3';msg=a.name+' için daha küçük bir hedef seçelim mi? Bir örnek ve 3 soruyla başlayabiliriz.'}
+ else if(a.concern){mode='S2';msg=a.name+' çalışırken kural mı, işlem mi daha zordu? İstersen bir soruyla kontrol edelim.'}
+ else if(gap>=72&&!a.good&&a.rate<.85){mode='S1';msg=a.name+' için kısa bir kontrol yapmak ister misin?';why='Son yanıttan bu yana en az 72 saat geçti.'}
+ const next=windowAt(p,p.reply+(a.concern?24:!a.good&&a.rate<.85?72:168)*H);
+ if(mode==='S0')return out(mode,why,msg,next);
+ const limits=[[p.reply+24*H,'Son yanıttan sonra 24 saat bekleniyor.']];
+ if(last)limits.push([last.t+44*H,'44 saatlik aralık dolmadı.']);
+ if(recent.length>=3)limits.push([recent[0].t+7*D,'Yedi günde üç davet sınırı doldu.']);
+ if(missed.length>=2){
+  const until=missed[1].t+4*D;
+  if(t>=until)return out('S0','İki yanıtsız davetten sonra yalnızca sinyal.','Hazır olduğunda çalışmana dönebilirsin.');
+  limits.push([until,'İki yanıtsız davet nedeniyle dört gün geri çekilme.']);
+ }
+ const [due,whyWait]=limits.sort((x,y)=>y[0]-x[0])[0];
+ if(t<due)return silence(whyWait,due);
+ if(windowAt(p,t)!==t)return silence('Sessiz saatler.',t);
+ return out(mode,why,msg,t);
+}
+function tick(p,t){
+ const d=decide(p,t);
+ const send=['S1','S2','S3'].includes(d.mode);
+ if(send)p.mail.push({...d,t});
+ if(send||p.logs.at(-1)?.why!==d.why||p.logs.at(-1)?.mode!==d.mode)p.logs.push({t,mode:d.mode,why:d.why});
+ p.logs=p.logs.slice(-60);p.mail=p.mail.slice(-30);return d;
+}
+function snapshot(p,t){
+ const a=stats(p,t),d=decide(p,t),m=p.mail.at(-1),task=p.task&&t-p.task.t<D?p.task:null;
+ const visible=m&&m.t>p.reply&&!p.off&&!p.help&&p.paused<=t&&t-m.t<44*H&&windowAt(p,t)===t&&p.mail.filter(x=>x.t>p.reply).length<3;
+ return {now:t,week:monday(t),from:p.from,to:p.to,off:p.off,help:p.help,paused:p.paused,decision:d,
+   inbox:visible?m:null,plan:p.help||p.off||p.paused>t?[]:a.map((x,i)=>({k:x.k,level:x.level,reason:x.reason,job:!x.active?'Yeni haftanın sonuçlarını ekle.':p.choice?.k===x.k?p.choice.job:x.job,date:day(p.reply+(i+1)*D)})),
+   rows:p.rows,probes:p.probes,logs:p.logs.slice(-8),task:task&&!p.help?{id:task.id,k:task.k,l:task.l,q:bank[task.k][task.l][0],hint:task.hint}:null};
+}
+function run(p,t,b,api=null){
+ const fail=error=>({error}),done=(feedback='')=>({...snapshot(p,t),feedback});
+ const op=b.op;
+ if(op==='view')return done();
+ if(op==='prefs'){
+  if(!ok(b.from,23)||!ok(b.to,24)||b.to<=b.from)return fail('Saat aralığını kontrol et.');
+  p.from=b.from;p.to=b.to;return done('Saat tercihi kaydedildi.');
+ }
+ if(['pause','off','resume','help'].includes(op)){
+  if(op==='resume'){p.off=false;p.help=false;p.paused=0;p.reply=t}
+  if(op==='pause')p.paused=t+7*D;
+  if(op==='off')p.off=true;
+  if(op==='help'){p.help=true;p.task=null}
+  return done('Tercihin kaydedildi.');
+ }
+ if(p.help)return fail('Önce insan desteği modundan çık.');
+ if(op==='choose'){
+  const jobs=['Önce kuralı kendi sözlerinle yaz. Sonra 3 örnek çöz.','İki işlemi adım adım yeniden hesapla.','Hedefi küçült. Bir örnek incele ve tek soru çöz.'];
+  const a=stats(p,t)[0];
+  if(!a||!ok(b.index,2)||p.off||p.paused>t)return fail('Önce etkin bir plan aç.');
+  p.choice={k:a.k,job:jobs[b.index]};p.reply=t;
+  return done('Hedefi seçimine göre değiştirdim.');
+ }
+ if(op==='log'){
+  if(!ok(b.k,topics.length-1)||![b.n,b.d,b.y,b.z].every(x=>ok(x,1000))||b.n<1||b.d+b.y+b.z!==b.n||!ok(b.back,11))return fail('Toplam, doğru + yanlış + boş olmalı. 1–1000 soru gir.');
+  const week=monday(t-b.back*7*D);
+  p.rows=p.rows.filter(r=>r.week!==week||r.k!==b.k);
+  p.rows.push({week,k:b.k,n:b.n,d:b.d,y:b.y,z:b.z,t});p.rows=p.rows.slice(-156);
+  p.reply=t;p.task=null;p.choice=null;return done('Haftalık kayıt güncellendi.');
+ }
+ if(op==='ask'){
+  const a=stats(p,t)[0];if(!a)return fail('Önce bir haftalık kayıt ekle.');
+  if(!p.task||t-p.task.t>=D)p.task={k:a.k,l:a.level,t,id:String(t)+'-'+a.k+'-'+a.level};
+  p.reply=t;return done();
+ }
+ if(op!=='answer')return fail('İşlem tanınmadı.');
+ const q=p.task;if(!q||q.id!==b.id||t-q.t>=D)return fail('Soru kapandı. Güncel soruyu aç.');
+ const value=String(b.value??'').trim();
+ if(!/^-?\d{1,6}$/.test(value))return fail('Tam sayı bekleniyor.');
+ const [text,expr,key,h1,h2]=bank[q.k][q.l];
+ if(Number.isFinite(api)&&api!==key)return fail('Anahtarlar uyuşmadı. Puanlama durdu.');
+ const source=Number.isFinite(api)?'Math.js':'Yerel anahtar';
+ p.reply=t;
+ if(+value!==key&&!q.hint){q.hint=h1;return {...done('İlk yanıtı gözden geçir. '+source),hintRequest:{topic:topics[q.k],text,h1,h2}}}
+ const result=+value===key?(q.hint?'duzeldi':'dogru'):'destek';
+ p.probes.push({k:q.k,l:q.l,t,result});p.probes=p.probes.slice(-120);p.task=null;p.choice=null;
+ return done(({dogru:'İlk denemede doğru.',duzeldi:'İpucuyla düzeldi.',destek:'Birlikte tekrar edelim. '+h2+' Sonuç '+key+'.'})[result]+' '+source);
+}
+return {H,D,topics,bank,initial,stats,decide,tick,run,snapshot,monday,day};
 }
 
-function score(s,x) {
-  // Ham yanıtı sonraki aşamaya taşımadan biçimi ve her alanı ayrı denetle.
-  const raw=String(x.Sonuç??'').trim().toUpperCase();
-  const parts=raw.split(/\s*[,;]\s*|\s+/);
-  const valid=parts.length===s.q.key.length && parts.every((v,i)=>
-    typeof s.q.key[i]==='string' ? /^[AB]$/.test(v) : /^\d{1,4}$/.test(v));
-  const hits=valid ? parts.filter((v,i)=>String(s.q.key[i])===v.replace(/^0+(?=\d)/,'')).length : 0;
-  const methods=['Toplama','Fark','Denklem','Eşitsizlik','Emin değilim'];
-  const method=methods.includes(x.Yöntem)?x.Yöntem:'Emin değilim';
-  const subtotal=s.q.id==='K2' && valid && Number(parts[0])===36;
-  return {valid,hits,correct:valid&&hits===parts.length,method,subtotal};
+const a=motor(),$=id=>document.getElementById(id),text=(id,s)=>$(id).textContent=s;
+const levels=['Temel','Orta','İleri'],codes={S0:'Sinyal',S1:'Hafif davet',S2:'Yansıtıcı soru',S3:'Birlikte planlama',S4:'İnsan desteği',Bekle:'Sessiz kal'};
+const start=Date.parse('2026-12-14T15:00:00Z'),db={},dt=t=>new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+let online=false,busy=false,state,now=start;
+const key=()=>$('idCode').value,profile=()=>db[key()]??=a.initial(now);
+a.topics.forEach((s,i)=>$('topic').add(new Option(s,i)));
+function fill(id,list,fn,empty){
+ const el=$(id);el.replaceChildren();if(!list.length){el.textContent=empty;return}
+ list.forEach(x=>{const item=document.createElement('div');item.className='item';fn(x).forEach((v,i)=>{const e=document.createElement(i?'div':'b');e.textContent=v;item.append(e)});el.append(item)});
 }
-
-function teach(s,a,out) {
-  // Modelin serbest metnini gösterme. Yalnız izinli adımı hazır ipucuna eşle.
-  const mode=out?.message?.content?.adim;
-  const ai=['kur','isle','kontrol'].includes(mode);
-  const method=['Fark','Denklem','Eşitsizlik'][s.level-1];
-  let hint;
-  if(!a.valid) hint='Biçimi kontrol et. İstenen alanları sırayla, aralarına virgül koyarak yaz.';
-  else if(a.correct) hint='Sonuç doğru. Şimdi doğrula. '+s.q.hints[2];
-  else if(a.subtotal) hint='Üç günün toplamını doğru buldun. 50 ile bu toplamın farkını al.';
-  else {
-    const setup=a.method!==method || (ai && mode==='kur' && a.hits===0);
-    hint='Tekrar düşün. '+s.q.hints[setup ? 0 : 1];
-  }
-  return {...s,a,hint,ai};
+function draw(x){
+ if(x.error){text('msg',x.error);return}
+ const old=state;state=x;
+ text('mode',online?'Bağlı • Yerel n8n / Otomatik takip için panel 60 saniyede bir yenilenir.':'Çevrimdışı prova • Saatleri sen ilerletirsin. Sayfa yenilendiğinde prova silinir.');
+ text('online',online?'Provaya dön':'n8n’e bağlan');$('tools').hidden=online;
+ text('clock',dt(x.now));if(!old||old.week!==x.week){$('period').replaceChildren();for(let i=0;i<12;i++)$('period').add(new Option(a.monday(x.now-i*7*a.D),i))}
+ if(!old||old.from!==x.from||old.to!==x.to){$('from').value=x.from;$('to').value=x.to}
+ const d=x.decision;text('dTitle',codes[d.mode]+' · '+d.mode);text('why',d.why);
+ text('signal',['S0','S4'].includes(d.mode)?d.msg:'');
+ text('due',d.next?'Temas için en erken '+dt(d.next)+' · Koç koşulları tekrar kontrol eder.':'');
+ $('invite').hidden=!x.inbox;
+ if(x.inbox){text('invTitle','Koçtan davet · '+codes[x.inbox.mode]);text('invText',x.inbox.msg);text('action',x.inbox.mode==='S1'?'Kayıt ekle':x.inbox.mode==='S3'?'Hedefi küçült':'Soruya geç')}
+ fill('history',[...x.rows].sort((a,b)=>b.week.localeCompare(a.week)),r=>[a.topics[r.k]+' · '+r.week,r.n+' soru · '+r.d+' doğru / '+r.y+' yanlış / '+r.z+' boş · %'+Math.round(100*r.d/r.n)],'Henüz kayıt yok.');
+ fill('probes',[...x.probes].reverse(),q=>[a.topics[q.k]+' · '+levels[q.l],dt(q.t)+' · '+({dogru:'İlk denemede doğru',duzeldi:'İpucuyla düzeldi',destek:'Destek gerekli'})[q.result]],'Henüz kısa kontrol yapılmadı.');
+ fill('tasks',x.plan,r=>[r.date+' · '+a.topics[r.k]+' / '+levels[r.level],r.job,r.reason],'Etkin çalışma hedefi yok.');
+ $('adapt').hidden=!x.plan.length;
+ $('practice').hidden=x.help;$('ask').disabled=!x.rows.length;$('ask').hidden=!!x.task;$('answer').hidden=!x.task;
+ if(x.task){text('question',x.task.q);text('hint',x.task.hint?'İpucu • '+x.task.hint:'')}
+ if(!old||x.task?.id!==old.task?.id||x.task?.hint!==old.task?.hint)$('value').value='';
+ fill('logs',[...x.logs].reverse(),l=>[dt(l.t)+' · '+codes[l.mode],l.why],'İlk zamanlayıcı kontrolü bekleniyor.');
 }
-
-function finish(s,b) {
-  // İki yanıt da geçerliyse hedefi 1–3 aralığında güncelle.
-  const a=s.a, valid=a.valid&&b.valid;
-  let durum='Biçim kontrolü', duzey=s.level, goal='Biçimi düzelterek yeniden dene.';
-  if(valid && a.correct && b.correct) {
-    durum='İki doğru';
-    duzey=Math.min(3,s.level+1);
-    goal=s.level===3?'Benzer bir eşitsizlik sorusu kur.':'Bir üst düzeyde bir soru çöz.';
-  } else if(valid && b.correct) {
-    durum='Düzeldi'; goal='Aynı düzeyde yeni bir soruyu ipucusuz çöz.';
-  } else if(valid && a.correct) {
-    durum='Yeniden kontrol'; goal='İki yanıtını karşılaştır. İlk çözümünde neyi değiştirdin?';
-  } else if(valid) {
-    durum='Destek gerekli'; duzey=Math.max(1,s.level-1); goal='Önce modeli kur, sonra sayıları yerine yaz. Öğretmeninle kontrol et.';
-  }
-  const summary=durum+' • Eşleşen alanlar '+a.hits+' → '+b.hits+' (toplam '+s.q.key.length+'). '
-    +(valid?s.q.solution:'Puan verilmedi.')+' Hedef '+duzey+'/3. '+goal+(s.ai?'':' Yerel ipucu kullanıldı.');
-  return {anahtar:s.id,duzey,tarih:new Date().toISOString(),durum,soru:s.q.id,save:s.save&&valid,summary};
+async function send(op='view',extra={},poll=false){
+ if(busy)return;busy=true;const id=key();$('idCode').disabled=true;$('online').disabled=true;
+ try{
+ const b={idCode:id,op,...extra};let x;
+ if(online){if(!poll)text('msg','n8n yanıtı bekleniyor…');
+ const r=await fetch('http://localhost:5678/webhook/matematik-kocu-v3',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),signal:AbortSignal.timeout(45000)});
+ if(!r.ok)throw Error();x=await r.json();if(op!=='view')await new Promise(resolve=>setTimeout(resolve,1000));if(!x.decision&&!x.error)throw Error()
+ }else x=a.run(profile(),now,b);
+ if(!poll){text('msg',op==='answer'?'':x.feedback||'');text('feedback',op==='answer'?x.error||x.feedback||'':'')}
+ draw(x);
+ }catch{if(!state){online=false;draw(a.snapshot(profile(),now))}text('msg','Bağlantı kurulamadı. n8n, yayın ve yerel adresi kontrol et. Göndermeden önce son kaydı doğrula.')}
+ finally{busy=false;$('idCode').disabled=false;$('online').disabled=false}
 }
-</script><script>
-const panel=document.querySelector('#panel'),mem={};let s;
-function start(){panel.innerHTML='<p>Her düzeyde üç soru var. Otomatik seçim son önerini kullanır.</p><label>Düzey <select id="lvl"><option>Otomatik</option><option>Kolay</option><option>Orta</option><option>Zor</option></select></label> <button onclick="begin()">Soruyu aç</button>'}
-function begin(){s=select({Kod:'D01',Düzey:document.querySelector('#lvl').value},mem,Date.now());draw(false)}
-function draw(second){panel.innerHTML='<aside>'+(second?s.hint:s.signal)+'</aside>'+s.q.html+'<form><b>'+(second?'2':'1')+'. deneme</b><p>'+s.q.label+'</p>'+(second?'':'<label>Yöntem <select name="Yöntem"><option>Emin değilim</option><option>Toplama</option><option>Fark</option><option>Denklem</option><option>Eşitsizlik</option></select></label><br>')+'<input name="Sonuç" aria-label="Sonuç" required maxlength="35" autocomplete="off" placeholder="Birim yazma, virgülle ayır"><button>'+(second?'Özeti gör':'İpucu al')+'</button></form>';panel.querySelector('form').onsubmit=e=>{e.preventDefault();const a=score(s,Object.fromEntries(new FormData(e.target)));if(!second){s=teach(s,a,{});draw(true)}else{let r=finish(s,a);if(r.save)Object.assign(mem,r);panel.innerHTML='<h2>Çalışma özeti</h2><aside>'+r.summary+'</aside><button onclick="start()">Yeni çalışma</button>'}}}start()
+$('online').onclick=()=>{online=!online;state=null;send()};
+$('idCode').onchange=()=>{state=null;send()};
+$('entry').onsubmit=e=>{e.preventDefault();send('log',{k:+$('topic').value,back:+$('period').value,...Object.fromEntries(['n','d','y','z'].map(k=>[k,+$(k).value]))})};
+$('answer').onsubmit=e=>{e.preventDefault();send('answer',{id:state.task.id,value:$('value').value})};
+$('prefs').onsubmit=e=>{e.preventDefault();send('prefs',{from:+$('from').value,to:+$('to').value})};
+$('action').onclick=()=>{if(state.inbox.mode==='S1')$('topic').focus();else if(state.inbox.mode==='S3')send('choose',{index:2});else{send('ask');$('practice').scrollIntoView({block:'center'})}};
+document.querySelectorAll('[data-op]').forEach(el=>el.onclick=()=>send(el.dataset.op));
+document.querySelectorAll('[data-choice]').forEach(el=>el.onclick=()=>send('choose',{index:+el.dataset.choice}));
+document.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>{if(online)return;for(let i=0;i<+el.dataset.step;i++){now+=a.H;Object.values(db).forEach(p=>a.tick(p,now))}send()});
+function reset(){now=start;for(let id in db)delete db[id];state=null}
+$('reset').onclick=()=>{reset();send()};
+$('demo').onclick=()=>{reset();for(const [k,d,y,z,back] of [[0,16,4,0,1],[1,18,2,0,0],[0,12,6,2,0]])a.run(profile(),now,{op:'log',k,n:20,d,y,z,back});send()};
+setInterval(()=>{if(online)send('view',{},true)},60000);
+send();
 </script></html>
+

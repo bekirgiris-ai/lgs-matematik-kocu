@@ -1,1 +1,4 @@
-anahtar,duzey,tarih,durum,soru
+kod,hafta,konu,toplam,dogru,yanlis,bos
+D01,2026-12-07,Üslü ifadeler,20,16,4,0
+D01,2026-12-14,Denklemler,20,18,2,0
+D01,2026-12-14,Üslü ifadeler,20,12,6,2

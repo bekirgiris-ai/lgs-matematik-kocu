@@ -1,60 +1,116 @@
-İlk oturum | 1 | GEÇTİ
-İki doğru sonrası düzey | 2 | GEÇTİ
-İpucundan sonra | "Düzeldi" | GEÇTİ
-Doğrudan yanlışa | "Yeniden kontrol" | GEÇTİ
-İki yanlış | "Destek gerekli" | GEÇTİ
-Hatalı biçim kayıt izni | false | GEÇTİ
-Orta düzey | 3 | GEÇTİ
-Zor düzey üst sınır | 3 | GEÇTİ
-Zor düzey destek | 2 | GEÇTİ
-503 yerel ipucu | true | GEÇTİ
-Model seçimi | true | GEÇTİ
-Bozuk model çıktısı | false | GEÇTİ
-Profil okuma hatası | false | GEÇTİ
-Geçersiz profil | false | GEÇTİ
-Kayıtlı düzey | 2 | GEÇTİ
-Üç günlük eşik | true | GEÇTİ
-Geçersiz kod reddi | true | GEÇTİ
-Metin enjeksiyonunda kayıt | false | GEÇTİ
-Bağlantı hedefleri | true | GEÇTİ
-Kimlik bilgisi alanı yok | true | GEÇTİ
-K2 seçim ve cevap anahtarı | ["K2","14"] | GEÇTİ
-K2 iki doğru | ["İki doğru",true] | GEÇTİ
-K2 çevrimdışı uyum | [{"id":"K2","label":"Eksik kitap sayısı","key":[14],"hints":["Önce üç günün toplamını bul.","Üç günlük toplamı buldun mu? 50 ile bu toplamın farkını al.","Bulduğun sayıyı üç günün toplamına ekle. 50 oluyor mu?"],"solution":"9 + 15 + 12 = 36. Hedefe ulaşmak için 50 − 36 = 14 kitap gerekir.","html":"<p><strong>Kolay · Kütüphane hedefi</strong></p><pre>Pzt  ███       9\nSal  █████    15\nÇar  ████     12\nHer █ = 3 kitap</pre><p>Grafik üç gündeki ödünç kitap sayılarını gösteriyor. Dört günlük hedef 50 kitap. Perşembe günü en az kaç kitap ödünç verilirse hedefe ulaşılır? İşlemlerini kâğıtta kontrol et.</p>","level":"Kolay"},"İki doğru • Eşleşen alanlar 1 → 1 (toplam 1). 9 + 15 + 12 = 36. Hedefe ulaşmak için 50 − 36 = 14 kitap gerekir. Hedef 2/3. Bir üst düzeyde bir soru çöz. Yerel ipucu kullanıldı."] | GEÇTİ
-K3 seçim ve cevap anahtarı | ["K3","39"] | GEÇTİ
-K3 iki doğru | ["İki doğru",true] | GEÇTİ
-K3 çevrimdışı uyum | [{"id":"K3","level":"Kolay","html":"<p><strong>Kolay · Fidan kampanyası</strong></p><p>Bir okul 120 fidan dikmeyi hedefliyor. Üç sınıf sırasıyla 28, 34 ve 19 fidan dikti. Hedef için daha kaç fidan gerekiyor?</p>","label":"Eksik fidan sayısı","key":[39],"hints":["Üç sınıfın diktiği fidanları topla.","120 ile dikilen fidan sayısının farkını bul.","Sonucu dikilenlere ekleyince 120 oluyor mu?"],"solution":"28 + 34 + 19 = 81. Hedefe ulaşmak için 120 − 81 = 39 fidan gerekir."},"İki doğru • Eşleşen alanlar 1 → 1 (toplam 1). 28 + 34 + 19 = 81. Hedefe ulaşmak için 120 − 81 = 39 fidan gerekir. Hedef 2/3. Bir üst düzeyde bir soru çöz. Yerel ipucu kullanıldı."] | GEÇTİ
-K4 seçim ve cevap anahtarı | ["K4","97"] | GEÇTİ
-K4 iki doğru | ["İki doğru",true] | GEÇTİ
-K4 çevrimdışı uyum | [{"id":"K4","level":"Kolay","html":"<p><strong>Kolay · Okuma saati</strong></p><p>Bir öğrenci 180 sayfalık kitabın pazartesi dörtte birini, salı 38 sayfasını okudu. Geriye kaç sayfa kaldı?</p>","label":"Kalan sayfa sayısı","key":[97],"hints":["Kitabın dörtte birini bul.","İki günün toplamını 180’den çıkar.","Kalanı iki günde okunan sayfalara ekle."],"solution":"180 ÷ 4 = 45. İki günde 45 + 38 = 83 sayfa okundu. Kalan 180 − 83 = 97 sayfadır."},"İki doğru • Eşleşen alanlar 1 → 1 (toplam 1). 180 ÷ 4 = 45. İki günde 45 + 38 = 83 sayfa okundu. Kalan 180 − 83 = 97 sayfadır. Hedef 2/3. Bir üst düzeyde bir soru çöz. Yerel ipucu kullanıldı."] | GEÇTİ
-Kolay başa dönüş | "K2" | GEÇTİ
-O2 seçim ve cevap anahtarı | ["O2","8,A,9"] | GEÇTİ
-O2 iki doğru | ["İki doğru",true] | GEÇTİ
-O2 çevrimdışı uyum | [{"id":"O2","label":"Eşitlik km, ucuz servis (A/B), fark TL","key":[8,"A",9],"hints":["İki servis için sabit ücret ve kilometre ücretini ayrı yaz.","48 + 6x ile 24 + 9x ifadelerini eşitle. Ardından x yerine 11 yaz.","Eşitlikte iki ücreti, 11 km için de farkın yönünü kontrol et."],"solution":"48 + 6x = 24 + 9x olduğunda x = 8. 11 km’de A 114 TL, B 123 TL. A 9 TL ucuz.","html":"<p><strong>Orta · Servis ücretleri</strong></p><p>A servisi açılışta 48 TL, kilometre başına 6 TL alıyor. B servisi açılışta 24 TL, kilometre başına 9 TL alıyor. Ücretler kaç kilometrede eşitlenir? 11 km için hangi servis kaç TL daha ucuzdur? Denklemini kur ve değerleri yerine yazarak kontrol et.</p>","level":"Orta"},"İki doğru • Eşleşen alanlar 3 → 3 (toplam 3). 48 + 6x = 24 + 9x olduğunda x = 8. 11 km’de A 114 TL, B 123 TL. A 9 TL ucuz. Hedef 3/3. Bir üst düzeyde bir soru çöz. Yerel ipucu kullanıldı."] | GEÇTİ
-O3 seçim ve cevap anahtarı | ["O3","30,B,18"] | GEÇTİ
-O3 iki doğru | ["İki doğru",true] | GEÇTİ
-O3 çevrimdışı uyum | [{"id":"O3","level":"Orta","html":"<p><strong>Orta · Baskı maliyeti</strong></p><p>A firması 90 TL hazırlık ücreti ve her afiş için 4 TL, B firması yalnızca afiş başına 7 TL alıyor. Kaç afişte ücretler eşit olur? 24 afiş için hangi firma kaç TL daha ucuzdur?</p>","label":"Eşitlikte afiş sayısı, ucuz firma (A/B), fark TL","key":[30,"B",18],"hints":["Her firmanın toplamını afiş sayısına bağlı yaz.","90 + 4x = 7x denklemini çöz. Sonra her tarifede 24 afişi hesapla.","Eşitlikte toplamları ve 24 afişte farkın yönünü doğrula."],"solution":"90 + 4x = 7x için x = 30. 24 afişte A 186 TL, B 168 TL tutar. B 18 TL ucuzdur."},"İki doğru • Eşleşen alanlar 3 → 3 (toplam 3). 90 + 4x = 7x için x = 30. 24 afişte A 186 TL, B 168 TL tutar. B 18 TL ucuzdur. Hedef 3/3. Bir üst düzeyde bir soru çöz. Yerel ipucu kullanıldı."] | GEÇTİ
-O4 seçim ve cevap anahtarı | ["O4","5,A,18"] | GEÇTİ
-O4 iki doğru | ["İki doğru",true] | GEÇTİ
-O4 çevrimdışı uyum | [{"id":"O4","level":"Orta","html":"<p><strong>Orta · Bisiklet kiralama</strong></p><p>A istasyonu 40 TL sabit ücret ve saat başına 15 TL alıyor. B istasyonu 10 TL sabit ücret ve saat başına 21 TL alıyor. Kaç saatte maliyet eşitlenir? 8 saat için hangi istasyon kaç TL daha ucuzdur?</p>","label":"Eşitlik saati, ucuz istasyon (A/B), fark TL","key":[5,"A",18],"hints":["İki maliyeti aynı saat değişkeniyle ifade et.","40 + 15x ile 10 + 21x ifadelerini eşitle. İki maliyeti 8 saat için hesapla.","Eşitlikte maliyetleri ve 8 saatteki farkı kontrol et."],"solution":"40 + 15x = 10 + 21x için x = 5. 8 saatte A 160 TL, B 178 TL tutar. A 18 TL ucuzdur."},"İki doğru • Eşleşen alanlar 3 → 3 (toplam 3). 40 + 15x = 10 + 21x için x = 5. 8 saatte A 160 TL, B 178 TL tutar. A 18 TL ucuzdur. Hedef 3/3. Bir üst düzeyde bir soru çöz. Yerel ipucu kullanıldı."] | GEÇTİ
-Orta başa dönüş | "O2" | GEÇTİ
-Z2 seçim ve cevap anahtarı | ["Z2","12,96,120,12"] | GEÇTİ
-Z2 iki doğru | ["İki doğru",true] | GEÇTİ
-Z2 çevrimdışı uyum | [{"id":"Z2","label":"İlk dakika, A ve B miktarı, önceki dakikada B eksi A","key":[12,96,120,12],"hints":["A azalırken B artıyor. Her depo için zamana bağlı bir ifade yaz.","(60 + 5t) − (180 − 7t) ≥ 24 koşulunu çöz.","Bulduğun dakika ve bir önceki dakika için B − A farklarını karşılaştır."],"solution":"12t − 120 ≥ 24, yani t ≥ 12. 12. dakikada A 96, B 120 litre. 11. dakikada 115 − 103 = 12 litre.","html":"<p><strong>Zor · Su depoları</strong></p><p>A deposunda 180 L su var ve dakikada 7 L boşalıyor. B deposunda 60 L su var ve dakikada 5 L doluyor. İki süreç aynı anda başlıyor. B’deki suyun A’dakinden en az 24 L fazla olduğu ilk tam dakika kaçtır? O dakikadaki miktarlarla ve bir dakika öncesiyle kontrol et.</p>","level":"Zor"},"İki doğru • Eşleşen alanlar 4 → 4 (toplam 4). 12t − 120 ≥ 24, yani t ≥ 12. 12. dakikada A 96, B 120 litre. 11. dakikada 115 − 103 = 12 litre. Hedef 3/3. Benzer bir eşitsizlik sorusu kur. Yerel ipucu kullanıldı."] | GEÇTİ
-Z3 seçim ve cevap anahtarı | ["Z3","12,1,31"] | GEÇTİ
-Z3 iki doğru | ["İki doğru",true] | GEÇTİ
-Z3 çevrimdışı uyum | [{"id":"Z3","level":"Zor","html":"<p><strong>Zor · Bilet bütçesi</strong></p><p>Bir kulübün 460 TL bütçesi var. Ulaşım 75 TL, her bilet 32 TL. En fazla kaç bilet alınır? Kaç TL kalır? Bir bilet daha almak için kaç TL eksik olur?</p>","label":"Bilet sayısı, kalan TL, eksik TL","key":[12,1,31],"hints":["Ulaşım ücretini yalnızca bir kez ekle.","75 + 32x ≤ 460 koşulunu sağlayan en büyük tam sayıyı bul.","Bir bilet daha eklersen bütçeyi ne kadar aşıyorsun?"],"solution":"75 + 32 × 12 = 459. 12 bilet alınır ve 1 TL kalır. 13 bilet için gereken 491 TL bütçeyi 31 TL aşar."},"İki doğru • Eşleşen alanlar 3 → 3 (toplam 3). 75 + 32 × 12 = 459. 12 bilet alınır ve 1 TL kalır. 13 bilet için gereken 491 TL bütçeyi 31 TL aşar. Hedef 3/3. Benzer bir eşitsizlik sorusu kur. Yerel ipucu kullanıldı."] | GEÇTİ
-Z4 seçim ve cevap anahtarı | ["Z4","12,128,140,5"] | GEÇTİ
-Z4 iki doğru | ["İki doğru",true] | GEÇTİ
-Z4 çevrimdışı uyum | [{"id":"Z4","level":"Zor","html":"<p><strong>Zor · İki takımın puanı</strong></p><p>A takımının 92, B takımının 20 puanı var. Her turda A 3, B 10 puan kazanıyor. B ilk kez hangi turun sonunda A’dan en az 12 puan önde olur? O turdaki puanları ve önceki turda B’nin kaç puan önde olduğunu bul.</p>","label":"Tur, A puanı, B puanı, önceki turda B eksi A","key":[12,128,140,5],"hints":["Her takımın toplam puanını tur sayısına bağlı yaz.","20 + 10t − (92 + 3t) ≥ 12 koşulunu çöz.","Bulduğun turla bir önceki turun farklarını karşılaştır."],"solution":"7t − 72 ≥ 12 için t ≥ 12. 12. turda A 128, B 140 puandadır. 11. turda fark 130 − 125 = 5 puandır."},"İki doğru • Eşleşen alanlar 4 → 4 (toplam 4). 7t − 72 ≥ 12 için t ≥ 12. 12. turda A 128, B 140 puandadır. 11. turda fark 130 − 125 = 5 puandır. Hedef 3/3. Benzer bir eşitsizlik sorusu kur. Yerel ipucu kullanıldı."] | GEÇTİ
-Zor başa dönüş | "Z2" | GEÇTİ
-Gelecek tarih engeli | false | GEÇTİ
-Profil ve hata birlikte | false | GEÇTİ
-Başka kodun profili | false | GEÇTİ
-Takvim dışı tarih | false | GEÇTİ
-71 saat | false | GEÇTİ
-72 saat | true | GEÇTİ
-36 ara toplam önceliği | true | GEÇTİ
-Boş alan reddi | false | GEÇTİ
-Tablo kimliği yok | ["TABLO_ID","TABLO_ID"] | GEÇTİ
-Yeniden deneme | 3 | GEÇTİ
+113 / 113 geçti
+{"Haftalık veri":18,"Soru bankası":54,"Temas kararı":27,"Hata ve bütünlük":14}
+
+Haftalık veri | Yeni kod | "S0" | GEÇTİ
+Haftalık veri | İki konu iki hafta | 3 | GEÇTİ
+Haftalık veri | Düşüş | true | GEÇTİ
+Haftalık veri | Öncelik | 0 | GEÇTİ
+Haftalık veri | Yarın | "2026-12-15" | GEÇTİ
+Haftalık veri | İkinci gün | "2026-12-16" | GEÇTİ
+Haftalık veri | Haftayı güncelle | 3 | GEÇTİ
+Haftalık veri | Yeni öncelik | 1 | GEÇTİ
+Haftalık veri | fazla | true | GEÇTİ
+Haftalık veri | eksik | true | GEÇTİ
+Haftalık veri | negatif | true | GEÇTİ
+Haftalık veri | kesir | true | GEÇTİ
+Haftalık veri | hafta | true | GEÇTİ
+Haftalık veri | konu | true | GEÇTİ
+Haftalık veri | sıfır | true | GEÇTİ
+Haftalık veri | Düşük örnek | "S0" | GEÇTİ
+Haftalık veri | Pazar 23.59 | "2026-12-07" | GEÇTİ
+Haftalık veri | Pazartesi 00.00 | "2026-12-14" | GEÇTİ
+Soru bankası | Üslü ifadeler / 0 doğru | ["dogru",0,0,1] | GEÇTİ
+Soru bankası | Üslü ifadeler / 0 düzeltme | ["duzeldi",0,20] | GEÇTİ
+Soru bankası | Üslü ifadeler / 0 destek | ["destek",0] | GEÇTİ
+Soru bankası | Üslü ifadeler / 1 doğru | ["dogru",0,1,2] | GEÇTİ
+Soru bankası | Üslü ifadeler / 1 düzeltme | ["duzeldi",1,20] | GEÇTİ
+Soru bankası | Üslü ifadeler / 1 destek | ["destek",0] | GEÇTİ
+Soru bankası | Üslü ifadeler / 2 doğru | ["dogru",0,2,2] | GEÇTİ
+Soru bankası | Üslü ifadeler / 2 düzeltme | ["duzeldi",2,20] | GEÇTİ
+Soru bankası | Üslü ifadeler / 2 destek | ["destek",1] | GEÇTİ
+Soru bankası | Denklemler / 0 doğru | ["dogru",1,0,1] | GEÇTİ
+Soru bankası | Denklemler / 0 düzeltme | ["duzeldi",0,20] | GEÇTİ
+Soru bankası | Denklemler / 0 destek | ["destek",0] | GEÇTİ
+Soru bankası | Denklemler / 1 doğru | ["dogru",1,1,2] | GEÇTİ
+Soru bankası | Denklemler / 1 düzeltme | ["duzeldi",1,20] | GEÇTİ
+Soru bankası | Denklemler / 1 destek | ["destek",0] | GEÇTİ
+Soru bankası | Denklemler / 2 doğru | ["dogru",1,2,2] | GEÇTİ
+Soru bankası | Denklemler / 2 düzeltme | ["duzeldi",2,20] | GEÇTİ
+Soru bankası | Denklemler / 2 destek | ["destek",1] | GEÇTİ
+Soru bankası | Eşitsizlikler / 0 doğru | ["dogru",2,0,1] | GEÇTİ
+Soru bankası | Eşitsizlikler / 0 düzeltme | ["duzeldi",0,20] | GEÇTİ
+Soru bankası | Eşitsizlikler / 0 destek | ["destek",0] | GEÇTİ
+Soru bankası | Eşitsizlikler / 1 doğru | ["dogru",2,1,2] | GEÇTİ
+Soru bankası | Eşitsizlikler / 1 düzeltme | ["duzeldi",1,20] | GEÇTİ
+Soru bankası | Eşitsizlikler / 1 destek | ["destek",0] | GEÇTİ
+Soru bankası | Eşitsizlikler / 2 doğru | ["dogru",2,2,2] | GEÇTİ
+Soru bankası | Eşitsizlikler / 2 düzeltme | ["duzeldi",2,20] | GEÇTİ
+Soru bankası | Eşitsizlikler / 2 destek | ["destek",1] | GEÇTİ
+Soru bankası | Kareköklü ifadeler / 0 doğru | ["dogru",3,0,1] | GEÇTİ
+Soru bankası | Kareköklü ifadeler / 0 düzeltme | ["duzeldi",0,20] | GEÇTİ
+Soru bankası | Kareköklü ifadeler / 0 destek | ["destek",0] | GEÇTİ
+Soru bankası | Kareköklü ifadeler / 1 doğru | ["dogru",3,1,2] | GEÇTİ
+Soru bankası | Kareköklü ifadeler / 1 düzeltme | ["duzeldi",1,20] | GEÇTİ
+Soru bankası | Kareköklü ifadeler / 1 destek | ["destek",0] | GEÇTİ
+Soru bankası | Kareköklü ifadeler / 2 doğru | ["dogru",3,2,2] | GEÇTİ
+Soru bankası | Kareköklü ifadeler / 2 düzeltme | ["duzeldi",2,20] | GEÇTİ
+Soru bankası | Kareköklü ifadeler / 2 destek | ["destek",1] | GEÇTİ
+Soru bankası | Olasılık / 0 doğru | ["dogru",4,0,1] | GEÇTİ
+Soru bankası | Olasılık / 0 düzeltme | ["duzeldi",0,20] | GEÇTİ
+Soru bankası | Olasılık / 0 destek | ["destek",0] | GEÇTİ
+Soru bankası | Olasılık / 1 doğru | ["dogru",4,1,2] | GEÇTİ
+Soru bankası | Olasılık / 1 düzeltme | ["duzeldi",1,20] | GEÇTİ
+Soru bankası | Olasılık / 1 destek | ["destek",0] | GEÇTİ
+Soru bankası | Olasılık / 2 doğru | ["dogru",4,2,2] | GEÇTİ
+Soru bankası | Olasılık / 2 düzeltme | ["duzeldi",2,20] | GEÇTİ
+Soru bankası | Olasılık / 2 destek | ["destek",1] | GEÇTİ
+Soru bankası | Yüzdeler / 0 doğru | ["dogru",5,0,1] | GEÇTİ
+Soru bankası | Yüzdeler / 0 düzeltme | ["duzeldi",0,20] | GEÇTİ
+Soru bankası | Yüzdeler / 0 destek | ["destek",0] | GEÇTİ
+Soru bankası | Yüzdeler / 1 doğru | ["dogru",5,1,2] | GEÇTİ
+Soru bankası | Yüzdeler / 1 düzeltme | ["duzeldi",1,20] | GEÇTİ
+Soru bankası | Yüzdeler / 1 destek | ["destek",0] | GEÇTİ
+Soru bankası | Yüzdeler / 2 doğru | ["dogru",5,2,2] | GEÇTİ
+Soru bankası | Yüzdeler / 2 düzeltme | ["duzeldi",2,20] | GEÇTİ
+Soru bankası | Yüzdeler / 2 destek | ["destek",1] | GEÇTİ
+Temas kararı | 23 saat | "Bekle" | GEÇTİ
+Temas kararı | 24 saat | "S2" | GEÇTİ
+Temas kararı | Davet kutusu | "S2" | GEÇTİ
+Temas kararı | Aynı anda ikinci tarama | "Bekle" | GEÇTİ
+Temas kararı | 43 saat | "Bekle" | GEÇTİ
+Temas kararı | 44 saat | "S2" | GEÇTİ
+Temas kararı | Geri çekilme | true | GEÇTİ
+Temas kararı | Dört gün sonrası | "S0" | GEÇTİ
+Temas kararı | Üçüncü mesaj yok | 2 | GEÇTİ
+Temas kararı | Yedi günde üç | true | GEÇTİ
+Temas kararı | En eski mesaj sınırda çıkar | "S2" | GEÇTİ
+Temas kararı | 16.00 sessiz | "Bekle" | GEÇTİ
+Temas kararı | 17.00 uygun | "S2" | GEÇTİ
+Temas kararı | 20.00 sessiz | "Bekle" | GEÇTİ
+Temas kararı | Saat reddi | true | GEÇTİ
+Temas kararı | Yeni veri daveti iptal eder | "S0" | GEÇTİ
+Temas kararı | Haftalık yoklama | "S1" | GEÇTİ
+Temas kararı | 71 saat | "S0" | GEÇTİ
+Temas kararı | 72 saat | "S1" | GEÇTİ
+Temas kararı | Birlikte plan | "S3" | GEÇTİ
+Temas kararı | Hedef küçültme | true | GEÇTİ
+Temas kararı | Ara | "Bekle" | GEÇTİ
+Temas kararı | Ara bitişi | "S1" | GEÇTİ
+Temas kararı | Kapalı | "Bekle" | GEÇTİ
+Temas kararı | Devam | false | GEÇTİ
+Temas kararı | İnsan desteği | "S4" | GEÇTİ
+Temas kararı | Görev durdu | true | GEÇTİ
+Hata ve bütünlük | Anahtar uyuşmazlığı | true | GEÇTİ
+Hata ve bütünlük | Boş değer | true | GEÇTİ
+Hata ve bütünlük | Süresi geçmiş | true | GEÇTİ
+Hata ve bütünlük | Hatalı kimlik | true | GEÇTİ
+Hata ve bütünlük | API başarı yolu | true | GEÇTİ
+Hata ve bütünlük | Aynı yanıtı yineleme | true | GEÇTİ
+Hata ve bütünlük | Yerel yedek | true | GEÇTİ
+Hata ve bütünlük | Deneme paneli aynı kurallar | true | GEÇTİ
+Hata ve bütünlük | Saatlik motor aynı | true | GEÇTİ
+Hata ve bütünlük | Prova | ["Bekle","S2","Bekle","S2","Bekle","S0"] | GEÇTİ
+Hata ve bütünlük | Bağlantılar | true | GEÇTİ
+Hata ve bütünlük | Hesap bilgisi yok | false | GEÇTİ
+Hata ve bütünlük | Yeniden deneme | 2 | GEÇTİ
+Hata ve bütünlük | Zamanlayıcı | "0 0 * * * *" | GEÇTİ

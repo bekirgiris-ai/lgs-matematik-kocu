@@ -1,61 +1,55 @@
 # Proaktif LGS Matematik Koçu
 
-**ÖDEV1201 • Proje Geliştirme ve Dokümantasyon • Sürüm 2**
+**ÖDEV1201 • Proje Geliştirme ve Dokümantasyon • Sürüm 3**
 
-Bir kütüphane dört günde 50 kitap ödünç vermek istiyor. İlk üç gün 9, 15 ve 12 kitap ödünç veriliyor. Öğrenci **36** yazdığında üç günlük toplamı doğru bulmuş olabilir. Koç bu ara sonucu tanır, öğrenciye hedefle toplamın farkını hatırlatır ve ikinci deneme hakkı verir.
+Bir öğrenci geçen hafta üslü ifadelerde 20 sorudan 16’sını, bu hafta 12’sini doğru çözdü. Denklemlerde ise 18 doğrusu var. Koç üslü ifadeleri öne alıyor. Kısa bir soruyla desteğe ihtiyaç olup olmadığını yokluyor. Öğrenciye ne zaman döneceğini ve ne zaman geri çekileceğini de kendisi belirliyor.
 
-[Proje raporu](Rapor.pdf) · [Kurulum kılavuzu](Kilavuz.pdf) · [n8n akışı](Koc.json) · [Çevrimdışı demo](Demo.html) · [Sunum](Sunum.pptx)
+[Proje raporu](Rapor.pdf) · [Kurulum ve kullanım](Kilavuz.pdf) · [n8n akışı](Koc.json) · [Sunum](Sunum.pptx) · [Akademik metin](Makale.docx)
 
-## Bir dakikada deneyin
+## İki dakikalık sınıf gösterimi
 
-1. GitHub'da **Code → Download ZIP** ile dosyaları indirin ve çıkarın. Bilgisayarda **Demo.html** dosyasını açın.
-2. **Kolay** düzeyinde **Fark** yöntemini seçin. Önce `36`, sonra `14` girin. “Düzeldi” sonucunu ve 1/3 hedefini kontrol edin.
-3. **Yeni çalışma → Otomatik** ile fidan sorusunu açın. İki kez `39` girin. Hedef 2/3 olur. Otomatik seçim bu kez orta düzeydeki servis sorusunu getirir.
+1. **Code → Download ZIP** ile dosyaları indirin, çıkarın ve [Demo.html](Demo.html) dosyasını tarayıcıda açın. Çevrimdışı prova hesap gerektirmez.
+2. **Örnek hafta yükle** ile iki haftayı karşılaştırın. Üslü ifadelerdeki 20 puanlık düşüşü ve ertesi günün hedefini gösterin.
+3. **+24 saat** ile doğrudan daveti görün. **+48 saat** ile ikinci davete, **+4 gün** ile sessiz geri çekilmeden sonra kalan sinyale bakın. Karar geçmişini açın.
+4. **Örnek hafta yükle** ile provayı yeniden başlatın. **Soru getir** düğmesine basın. Önce 10, ardından 32 yazın. İpucuyla düzeltilen yanıt hedefi değiştirir. Haftalık 12/20 sabit kalır.
+5. **7 gün ara** ve **+24 saat** ile davetin bastırıldığını gösterin. Tekrar başlamak için **Devam et** düğmesine basın.
 
-Çevrimdışı demo, ipuçlarını yerel kurallarla seçer. Yenileme geçmişi sıfırlar. n8n sürümü OpenAI ve Google Sheets bağlantılarını kullanır.
-
-## Teslim dosyaları
-
-| Dosya | İçerik |
-| --- | --- |
-| [Koc.json](Koc.json) | 13 düğümlü n8n akışı, dokuz soru ve yanıt kuralları |
-| [Rapor.pdf](Rapor.pdf) | Problem, mimari, istem tasarımı, güvenlik, bulgular, etik ve gelecek çalışmalar |
-| [Kilavuz.pdf](Kilavuz.pdf) | Kurulum, cevap anahtarı, kabul denemeleri ve sorun giderme |
-| [Makale.docx](Makale.docx) | Raporun düzenlenebilir, Türkçe akademik sürümü |
-| [Profil.csv](Profil.csv) | Beş sütunlu boş deneme tablosu |
-| [Canli_Testler.md](Canli_Testler.md) | Sürümlere göre canlı gözlemler ve sınırlar |
-| [test.cjs](test.cjs) ve [Testler.txt](Testler.txt) | Tekrarlanabilir yerel kontroller ve beklenen çıktı |
-| [Sunum.pptx](Sunum.pptx) | Ders sunumu ve konuşmacı notları |
-
-## Öğrenme akışı
+## Akış neden proaktif?
 
 ```mermaid
 flowchart TD
-    A[Kod ve düzey] --> B[Sheets profilini oku]
-    B --> C[Soru seç ve ilk yanıtı al]
-    C --> D[Cevap anahtarıyla karşılaştır]
-    D --> E[OpenAI ile ipucu adımı öner]
-    E --> F[İzinli veya yerel ipucunu göster]
-    F --> G[İkinci yanıtı kontrol et ve hedef belirle]
-    G --> H{Kayıt uygun mu?}
-    H -->|Evet| I[Profili güncelle]
-    I --> J[Özet ve kayıt durumu]
-    H -->|Hayır| J
+ A[Haftalık bildirim] --> B[Konu ve hafta bazında geçmiş]
+ B --> C[Öncelik ve günlere dağıtılmış hedefler]
+ C --> D[İsteğe bağlı kısa kontrol]
+ D --> E[Math.js ve yerel anahtar]
+ E --> F[İpucu ve ikinci deneme]
+ F --> B
+ G[Saatlik n8n taraması] --> H[Güncel plan, izinler ve temas geçmişi]
+ B --> H
+ H --> I{Uygun destek}
+ I --> J[S0 pasif destek]
+ I --> K[S1-S3 panel daveti]
+ I --> L[Sessizlik veya S4 insan desteği]
+ K --> M[Yanıt, tercih veya yanıtsızlık]
+ M --> H
 ```
 
-- **Mikro öğretim** için model bir ipucu türü önerir. Kod, önceden yazılmış ipucunu seçer. Yanıtları sabit anahtar değerlendirir.
-- **Süreç izleme** iki denemedeki doğru alanları karşılaştırır. İki doğru bir üst düzeyi, iki yanlış bir alt düzeyi önerir. Diğer geçerli durumlarda düzey korunur.
-- **Proaktif destek** öğrenci en az 72 saat sonra geri döndüğünde tek soruyla başlama önerisi verir. Oturum dışında mesaj göndermez.
+- **Sinyal** panelde görünür, yanıt beklemez. **Eylem** panelin gelen kutusuna bir davet bırakır. Öğrenci kural, işlem veya daha küçük hedef seçebilir. **Geri çekilme** daveti tamamen durdurabilir.
+- Varsayılan temas aralığı İstanbul saatiyle 17.00–20.00. En az 44 saat ara, kayan yedi günde üç davet ve iki yanıtsız davetten sonra dört günlük bekleme uygulanır. Sonra öğrenci dönene kadar yalnızca sinyal kalır. Bunlar pilot ayarlarıdır.
+- Saatlik dal öğrenci paneli kapalıyken de karar verir. Davet açık panelde yenilenir veya geçerli olduğu sürece sonraki açılışta görünür. E-posta, SMS ve öğretmen bildirimi gönderilmez.
+- Haftalık toplamlar ve tanı soruları ayrı saklanır. Altı konu ve üç düzeyde 18 sabit soru vardır. Tek sorudan ustalık sonucu çıkarılmaz.
 
-## n8n kurulumu ve veri koruma
+## Kurulum ve sınırlar
 
-Yeni bir akışa Koc.json dosyasını aktarın. Yeni bir Google tablosunda **Profil** sekmesini [şablonla](Profil.csv) hazırlayın. İki Sheets düğümünde aynı deneme tablosunu seçip `TABLO_ID` değerini değiştirin. **Mikro öğretim** düğümünde JSON yanıtı destekleyen model ve OpenAI bağlantısı seçin. **Execute workflow** ile sınayın. API kullanımı ücretli olabilir.
+Yalnızca yerel ve kurgusal bir gösterim içindir. **D01–D05 kimlik doğrulama sağlamaz.** Gerçek öğrenci bilgisi girmeyin ve webhook’u internete açmayın.
 
-Bağlantıları n8n Credentials alanında tutun. Demo kodları D01–D05 kimlik doğrulamaz. Gerçek öğrenci verisi kullanmayın. Güncel profil yalnız kod, düzey, zaman, durum ve soru kimliği içerir. Model çalışmazsa yerel ipucu devreye girer. Hatalı veya gelecekteki profil kaydı, okuma hatası ve geçersiz yanıt biçimi yazmayı engeller.
+1. n8n’e [Koc.json](Koc.json) dosyasını aktarın. Sınıf provası dalı zaman akışını belleğe yazmadan gösterir.
+2. İsteğe bağlı olarak **İpucu türü** düğümünde OpenAI hesabı seçin. Model yalnızca iki hazır ipucundan birini seçer. Erişim yoksa yerel ipucu kullanılır. Math.js yalnızca soru bankasındaki sabit işlemi alır.
+3. Saatlik takip için akışı yerel n8n’de yayımlayın. Panelde **n8n’e bağlan** seçeneğini kullanın. Varsayılan adres http://localhost:5678/webhook/matematik-kocu-v3 olur. Prova kayıtları çevrimiçi moda taşınmaz.
+4. n8n’in ortak iş akışı belleği küçük ve sıralı denemeler içindir. Hızlı eşzamanlı istekler kayıt çakışmasına yol açabilir. Çok kullanıcılı pilot için işlemsel veritabanı ve yetkilendirme gerekir. [Profil.csv](Profil.csv) örnek girdidir. Otomatik içe aktarılmaz.
 
 ## Doğrulama
 
-Proje klasöründe güvenilir dosyalarla `node test.cjs` çalıştırın. Node.js 26.14.0 ile **60/60** kontrol geçti. Betik n8n Code düğümlerini ve demo işlevlerini yerel olarak çalıştırır, Testler.txt dosyasını yeniler. Ağ erişimi gerekmez.
-
-13 Aralık 2026 tarihinde v2 ile **iki canlı oturum** tamamlandı. İkinci oturumdaki HTTP 415 hatası form düğmesiyle yeniden gönderilince aşıldı. [Test kaydı](Canli_Testler.md) ve [kılavuzun 3. sayfası](Kilavuz.pdf) ayrıntıları açıklar. Sonuçlar teknik doğrulamayla sınırlıdır. Öğrenme kazanımı veya öğrenci başarısı ölçülmedi.
-
+- [Yerel testler](test.cjs) için Node.js ile proje klasöründe `node test.cjs` çalıştırın. 113 kontrolün [sonuçları](Testler.txt) yeniden yazılır.
+- [Yalıtılmış n8n denemeleri](Canli_Testler.md) iş akışı, API, zamanlayıcı ve gözlenen sınırları açıklar. Önceki araştırma testleri bu sayıya katılmamıştır.
+- [Kurulum kılavuzu](Kilavuz.pdf) örnek oturumu, teknik ayrıntıları ve sorun gidermeyi içerir.
