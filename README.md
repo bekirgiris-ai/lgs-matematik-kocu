@@ -10,6 +10,10 @@
 
 GitHub’da **Code → Download ZIP** ile indirin. Arşivin tamamını çıkarın ve [BASLA.html](BASLA.html) dosyasını tarayıcıda açın. [Word makalesi](Makale.docx), [PDF](Makale.pdf) ve [tarayıcı sürümü](Makale.html) aynı metni içerir. Word’deki mavi atıflar GitHub’daki ilgili kaynak notunu açar. İnternetsiz okumak için tarayıcı sürümünü kullanın. Sarı alanlarda kaynakların Türkçe açıklamaları yer alır.
 
+[Xing ve arkadaşları (2025)](https://doi.org/10.1111/bjet.13586) için sunumun 16. slaytındaki [8](Atiflar.md#k06-s008) yöntem şemasını, 14 soru sırasındaki değişikliği, 33–35 ajan talimatlarını açar.
+
+GitHub sürümü kaynak notlarını içerir.
+
 ## Koç nasıl çalışır?
 
 Matematik koçu sistemin bütünüdür. Öğrenci, [çalışma günlüğüne](Demo.html) her konu için haftalık soru sayısını ve sonuçlarını girer. Kısa soruların sonuçları ayrı tutulur. Günlüğü kullanmak için dosyayı bilgisayarınıza indirin ve tarayıcınızda açın. [Örnek veriler](Profil.csv) üç kaydı gösterir.

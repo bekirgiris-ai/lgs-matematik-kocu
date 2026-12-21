@@ -186,13 +186,73 @@ Koçun geliştirilmesi ve sınıfta yapılabilecek değerlendirme ayrı ele alı
 
 ### K06-s001
 
-**[6] Xing ve arkadaşları (2025)** · Öz · Türkçe çalışma metni, s. 1
+**[6] Xing ve arkadaşları (2025)** · s. 2043 · Türkçe çalışma metni, s. 1
 
-> ALTER-Math çalışmasında öğrenciler matematiği bir ajana anlatarak çalışır. Yayımlanan özette bir kullanılabilirlik denemesi ve üç tasarım döngüsü anlatılır.
+> Öğrenciler bir matematik probleminin çözümünü öğrenci rolündeki yapay zekâ ajanına anlatır.
 
-Koç çalışma geçmişini yorumlar. ALTER-Math’te ise öğrenci bir ajana öğretir. Karşılaştırmada yalnızca yazar özeti kullanıldı.
+Koç çalışma geçmişini yorumlar. ALTER-Math’te ise öğrenci bir ajana öğretir. Sınıf uygulamaları Xing ve arkadaşlarının araştırmasına aittir.
 
-[Özgün kaynağa git](https://eric.ed.gov/?id=EJ1480025)
+[Özgün kaynağa git](https://doi.org/10.1111/bjet.13586)
+
+### K06-s007
+
+**[6] Xing ve arkadaşları (2025)** · s. 2049 · Türkçe çalışma metni, s. 7
+
+> Ekip, tasarım kararlarını uygulamalardan elde ettiği verilere göre yeniden değerlendirir.
+
+Koç çalışma geçmişini yorumlar. ALTER-Math’te ise öğrenci bir ajana öğretir. Sınıf uygulamaları Xing ve arkadaşlarının araştırmasına aittir.
+
+[Özgün kaynağa git](https://doi.org/10.1111/bjet.13586)
+
+### K06-s008
+
+**[6] Xing ve arkadaşları (2025)** · s. 2050 · Türkçe çalışma metni, s. 8
+
+> Şekil 1 problem tanımlama, çözüm geliştirme, deneme ve iyileştirme ile süreci değerlendirme aşamalarını gösterir. Öğretmenlerle yapılan denemeyi üç sınıf uygulaması izler.
+
+Koç çalışma geçmişini yorumlar. ALTER-Math’te ise öğrenci bir ajana öğretir. Sınıf uygulamaları Xing ve arkadaşlarının araştırmasına aittir.
+
+[Özgün kaynağa git](https://doi.org/10.1111/bjet.13586)
+
+### K06-s014
+
+**[6] Xing ve arkadaşları (2025)** · s. 2056 · Türkçe çalışma metni, s. 14
+
+> Öğrenciler ilk uygulamada aynı sorularla yeniden karşılaşmıştır. Bunun üzerine ekip soruların sırasını değiştirmiştir.
+
+Koç çalışma geçmişini yorumlar. ALTER-Math’te ise öğrenci bir ajana öğretir. Sınıf uygulamaları Xing ve arkadaşlarının araştırmasına aittir.
+
+[Özgün kaynağa git](https://doi.org/10.1111/bjet.13586)
+
+### K06-s033
+
+**[6] Xing ve arkadaşları (2025)** · s. 2075 · Türkçe çalışma metni, s. 33
+
+> Rehber ajan açıklamanın doğruluğunu, açıklığını ve mantığını değerlendirir.
+
+Koç çalışma geçmişini yorumlar. ALTER-Math’te ise öğrenci bir ajana öğretir. Sınıf uygulamaları Xing ve arkadaşlarının araştırmasına aittir.
+
+[Özgün kaynağa git](https://doi.org/10.1111/bjet.13586)
+
+### K06-s034
+
+**[6] Xing ve arkadaşları (2025)** · s. 2076 · Türkçe çalışma metni, s. 34
+
+> Öğrenci rolündeki ajan soru sorarak öğrenciyi çözümünü açıklamaya yöneltir.
+
+Koç çalışma geçmişini yorumlar. ALTER-Math’te ise öğrenci bir ajana öğretir. Sınıf uygulamaları Xing ve arkadaşlarının araştırmasına aittir.
+
+[Özgün kaynağa git](https://doi.org/10.1111/bjet.13586)
+
+### K06-s035
+
+**[6] Xing ve arkadaşları (2025)** · s. 2077 · Türkçe çalışma metni, s. 35
+
+> Ajan, önceki konuşmaları ve öğrencinin çözüm gerekçesini dikkate alır.
+
+Koç çalışma geçmişini yorumlar. ALTER-Math’te ise öğrenci bir ajana öğretir. Sınıf uygulamaları Xing ve arkadaşlarının araştırmasına aittir.
+
+[Özgün kaynağa git](https://doi.org/10.1111/bjet.13586)
 
 ### K07-s006
 
