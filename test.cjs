@@ -1,6 +1,7 @@
 // node test.cjs • yalnızca bu projeye ait güvenilir iş akışıyla çalıştırın.
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
-const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
+// Windows ve diğer sistemlerde aynı metni karşılaştırmak için satır sonlarını eşitle.
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/\r\n?/g, '\n');
 const flow=JSON.parse(read('Koc.json')),html=read('Demo.html');
 const js=n=>flow.nodes.find(x=>x.name===n).parameters.jsCode;
 const source=js('Öğrenme ve plan').split('\nconst a=motor()')[0].trim();
