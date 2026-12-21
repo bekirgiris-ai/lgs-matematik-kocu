@@ -10,7 +10,7 @@ small,.muted{font-size:14px;color:#486272}header small{color:#b7ded3}.item{paddi
 @media(max-width:820px){.grid{display:block}main,header>div{padding:14px}section{padding:15px}label{min-width:76px}.row{gap:6px}}
 </style>
 <header><div class="row" style="align-items:center;justify-content:space-between"><div><small>LGS MATEMATİK KOÇU V5</small><h1>Çalışma günlüğüm</h1></div><div class="row"><select aria-label="Öğrenci kodu" id="idCode"><option>D01</option><option>D02</option><option>D03</option><option>D04</option><option>D05</option></select><button id="online">n8n’e bağlan</button></div></div></header>
-<main><p class="muted">D01–D05 ayrı deneme profilleridir. Yalnız D01 e-posta alabilir. Gerçek öğrenci bilgisi girme.</p><div id="mode"></div>
+<main><p class="muted">D01–D05 ayrı deneme profilleridir. Yalnızca izinli D01 profili e-posta alabilir. Gerçek öğrenci bilgisi girme.</p><div id="mode"></div>
 <div class="row" id="ribbon"><strong id="clock"></strong><div class="row" id="tools"><button id="demo">Örnek hafta yükle</button><button data-step="24" class="alt">+24 saat</button><button data-step="48" class="alt">+48 saat</button><button data-step="96" class="alt">+4 gün</button><button class="alt" id="reset">Sıfırla</button></div></div>
 <div id="msg" role="status"></div><section id="invite" hidden aria-live="polite"><h2 id="invTitle"></h2><p id="invText"></p><div class="row"><button id="action">Birlikte bakalım</button><button data-op="pause" class="alt">7 gün ara ver</button></div></section>
 <div class="grid"><div>
@@ -239,17 +239,17 @@ function fill(id,list,fn,empty){
 function draw(x){
  if(x.error){text('msg',x.error);return}
  const old=state;state=x;
- text('mode',online?'Bağlı • n8n her saat tarar. Panel dakikada bir güncellenir. Yalnız D01 için yapılandırılmışsa e-posta gider.':'Çevrimdışı prova • Saatleri sen ilerletirsin. Sayfa yenilendiğinde prova silinir.');
+ text('mode',online?'Bağlı • n8n her saat tarar. Panel dakikada bir güncellenir. Yalnız D01 için yapılandırılmışsa e-posta gider.':'Çevrimdışı prova • Yerel kurallar çalışır. Saatleri sen ilerletirsin. Sayfa yenilendiğinde prova silinir.');
  text('online',online?'Provaya dön':'n8n’e bağlan');$('tools').hidden=online;
  text('clock',dt(x.now));if(!old||old.week!==x.week){$('period').replaceChildren();for(let i=0;i<12;i++)$('period').add(new Option(a.monday(x.now-i*7*a.D),i))}
  if(!old||old.from!==x.from||old.to!==x.to){$('from').value=x.from;$('to').value=x.to}
  const z=x.advice;
  $('ai').hidden=!x.plan.length;
- text('aiSource',z?'Koçun önerisi (OpenAI)':'Yerel çalışma planı');
+ text('aiSource',z?'Karar ajanının önerisi (OpenAI)':'Yerel çalışma planı');
  text('aiSummary',z?z.performans_degerlendirmesi:x.localReason||(online?'Planı kayıtlarına göre hazırladım.':'Prova sırasında yalnızca kayıtlı kurallar çalışır.'));
  text('aiWhy',z?'Neden? '+z.karar_gerekcesi:'');
  text('aiWhen',z?z.oncelikli_konu+' · '+codes[z.mudahale_turu]+' ('+z.mudahale_turu+') · Önerilen kontrol aralığı '+z.sonraki_kontrol_saat+' saat. İzin ve saat kuralları önceliklidir.':'');
- const d=x.decision;text('dTitle',codes[d.mode]+' · '+d.mode);text('why',d.why);
+ const d=x.decision;text('dTitle',(online?'Otomasyonun kararı • ':'Prova kararı • ')+codes[d.mode]+' · '+d.mode);text('why',d.why);
  text('signal',['S0','S4'].includes(d.mode)?d.msg:'');
  text('due',d.next?'Temas için en erken '+dt(d.next)+' · Koç koşulları tekrar kontrol eder.':'');
  $('invite').hidden=!x.inbox;

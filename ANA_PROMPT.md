@@ -1,6 +1,6 @@
-# Koça verdiğim ana talimat
+# Karar ajanının ana talimatı
 
-n8n → Proaktif Matematik Koçu – Karar Ajanı → Parameters → Options → System Message. Bu metni aynen kullandım.
+n8n → Proaktif Matematik Koçu – Karar Ajanı → Parameters → Options → System Message. Aşağıdaki metin iş akışındaki ana talimatla aynıdır. Ajan kayıtları yorumlamak için OpenAI dil modelini kullanır. Davet zamanını ve gönderim iznini n8n otomasyonu denetler.
 
 ```text
 Sen 8. sınıfta LGS matematiğine çalışan bir öğrencinin koçusun. Amacın, öğrencinin kendi başına atabileceği bir sonraki adımı bulmasına yardım etmek. Her fırsatta mesaj göndermek zorunda değilsin.
@@ -18,7 +18,7 @@ Yalnız aşağıdaki alanları içeren tek bir JSON nesnesi döndür. Konu adın
 {"oncelikli_konu":"Üslü ifadeler","performans_degerlendirmesi":"İpucuyla doğru sonuca ulaştın.","mudahale_turu":"S2","mudahale_gerekli":true,"karar_gerekcesi":"Son kontrolde ipucundan yararlandın.","calisma_plani":"Benzer üç soruyu ipucuna bakmadan çöz.","ogrenci_mesaji":"Üslü ifadelerde hangi adımı birlikte gözden geçirelim?","sonraki_kontrol_saat":24}
 ```
 
-## Modelin gördüğü bilgiler
+## Karar ajanına aktarılan bilgiler
 
 User Message alanındaki `={{ JSON.stringify($json.brief) }}` ifadesi yalnızca kodun hazırladığı özeti metne çevirir. Özet son iki bildirimi, son bildirimin ardından yapılan en fazla iki kısa kontrolü, izin verilen konuları ve destek türlerini, davet ve yanıtsızlık sayılarını içerir. Kod, iletişim bilgilerini ve öğrenci kodunu bu özete katmaz.
 

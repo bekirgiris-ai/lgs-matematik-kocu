@@ -4,9 +4,9 @@
 
 ## 1. Canlı karar ajanı ve kısa soru
 
-Yayımlanmış V5 akışına D05 koduyla sıralı istek gönderdim. Bu kodda e-posta kapalıdır. Model olarak GPT-5.4-mini kullandım.
+Yayımlanmış V5 akışına D05 koduyla sıralı istek gönderdim. Bu kodda e-posta kapalıdır. Karar ajanı, OpenAI’ın GPT-5.4-mini dil modelini kullandı.
 
-| Girdi | Modelin önerisi | Uygulamanın o anki kararı |
+| Girdi | Ajanın önerisi | Otomasyonun o anki kararı |
 |---|---|---|
 | Önceki hafta üslü ifadeler, 20 soruda 16 doğru ve 4 yanlış | S0, 24 saat | S0. Davet yok. |
 | Bu hafta denklemler, 20 soruda 18 doğru ve 2 yanlış | S0, 48 saat | S0. Davet yok. |
@@ -16,13 +16,13 @@ Yayımlanmış V5 akışına D05 koduyla sıralı istek gönderdim. Bu kodda e-p
 
 ### Üçüncü kayıttan sonra
 
-Modelin hazırladığı davet “İstersen üslü ifadelerde en çok zorlandığın adımı birlikte seçelim.” oldu. Bu metin bir öneriydi. Uygulama o anda davet göndermedi. Bu örnekte kod tek aday belirledi. Birden çok uygun aday olduğunda model adaylar arasından seçim yapabilir.
+Ajanın hazırladığı davet “İstersen üslü ifadelerde en çok zorlandığın adımı birlikte seçelim.” oldu. Bu metin bir öneriydi. Uygulama o anda davet göndermedi. Bu örnekte kod tek aday belirledi. Birden çok uygun aday olduğunda ajan adaylar arasından seçim yapabilir.
 
 ### Öğrenci 32 yazdıktan sonra
 
-Model “Önce bir örneği adım adım çöz. Sonra benzer 3 soruyu tek başına dene ve kontrol et.” planını verdi. Tekrar okuduğumda üç konu satırı, kısa kontroldeki düzeltme ve modelin önerisi duruyordu. Ara verme ve takip kapatma işlemlerinden sonra karar Bekle oldu. D05 deneme profilini kapalı bıraktım.
+Ajan “Önce bir örneği adım adım çöz. Sonra benzer 3 soruyu tek başına dene ve kontrol et.” planını verdi. Tekrar okuduğumda üç konu satırı, kısa kontroldeki düzeltme ve ajanın önerisi duruyordu. Ara verme ve takip kapatma işlemlerinden sonra karar Bekle oldu. D05 deneme profilini kapalı bıraktım.
 
-Modelin yorumunun doğruluğu her seferinde ayrıca değerlendirilmelidir. Örneğin ipucuyla düzeltmeden sonra henüz net toparlanma görmediğini yazdı. Bir sorudan uzun dönemli sonuç çıkarılamaz. Aynı giriş farklı bir metin veya kontrol süresi üretebilir.
+Ajanın yorumunun doğruluğu her seferinde ayrıca değerlendirilmelidir. Örneğin ipucuyla düzeltmeden sonra henüz net toparlanma görmediğini yazdı. Bir sorudan uzun dönemli sonuç çıkarılamaz. Aynı giriş farklı bir metin veya kontrol süresi üretebilir.
 
 ## 2. Hesap bilgileri olmadan temiz kurulum
 
@@ -38,6 +38,10 @@ Yalnızca geçici deneme kopyasında taramayı 10 saniyeye indirdim. İzinli saa
 
 V4 aşamasında aynı n8n Gmail bağlantısı yeniden yetkilendirildi. Tek seferlik ayrı testte Gmail bir ileti kimliği ve `SENT` etiketi döndürdü. Alıcının kutusu kontrol edilmedi. V5 için ikinci bir test iletisi göndermedim. V5’in gerçek saatli bir davetinin uçtan uca teslimini henüz ölçmedim.
 
-## 5. Yerel doğrulama
+## 5. Geri çekilmenin yerel sınaması
+
+İki davet yanıtsız kaldı. İkinci davetten 95 saat sonra beklemenin sürdüğü, 96 saat sonra S0 kararına geçildiği ve toplam davet sayısının ikide kaldığı doğrulandı. Bu sınamada saat aralığı kısıtı kaldırılarak bekleme süresi tek başına incelendi. Süreler ikinci davetten itibaren hesaplanır. Bu kontroller 163 yerel kontrol içinde yer alır.
+
+## 6. Yerel doğrulama
 
 [Otomatik kontroller](test.cjs) iş akışının kendi kodunu ve kurgusal girdileri kullanır. 18 haftalık veri, 54 soru, 27 temas kararı, 14 hata ve bütünlük, 24 e-posta ve 26 karar ajanı kontrolü geçti. [Ayrıntılı sonuçlar](Testler.txt) canlı denemelerden ayrıdır. Bu 163 kontrolün hiçbiri öğrenci sayısı veya öğrenme başarısı ölçümü değildir.
